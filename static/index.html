@@ -1,88 +1,30 @@
 <!DOCTYPE html>
-<html lang="en" data-theme="light">
+<html lang="en">
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Internship Finder — Finding Internships Made Easier</title>
+  <title>Internship Finder — Internship. Starts here.</title>
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600&family=Plus+Jakarta+Sans:wght@600;700;800&display=swap" rel="stylesheet" />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@700;800&display=swap" rel="stylesheet" />
   <style>
     :root {
-      /* Signature Gradients */
-      --grad-navy-sky: linear-gradient(135deg, #040e24 0%, #0a2a57 45%, #0284c7 100%);
-      --grad-hero-mesh: radial-gradient(circle at 12% 18%, rgba(14, 165, 233, 0.32) 0%, transparent 45%),
-                        radial-gradient(circle at 86% 24%, rgba(20, 184, 166, 0.28) 0%, transparent 42%),
-                        radial-gradient(circle at 55% 92%, rgba(2, 132, 199, 0.28) 0%, transparent 50%),
-                        linear-gradient(135deg, #030b1c 0%, #071e40 50%, #0b3a6e 100%);
+      --bg: #050c18;
+      --surface: #0a1628;
+      --surface-2: #0d1d35;
+      --surface-3: #122544;
+      --border: #1a2f4d;
+      --border-strong: #27446e;
+      --text: #f3f7fc;
+      --text-soft: #bfd0e6;
+      --muted: #7f97b5;
+
+      --grad-navy-sky: linear-gradient(135deg, #040b18 0%, #09244a 52%, #0284c7 100%);
       --grad-teal-blue: linear-gradient(135deg, #0d9488 0%, #0284c7 100%);
-      --grad-teal-blue-hover: linear-gradient(135deg, #0f766e 0%, #0369a1 100%);
-      --grad-soft: linear-gradient(135deg, rgba(13, 148, 136, 0.09) 0%, rgba(2, 132, 199, 0.09) 100%);
-
-      /* Light Executive Theme */
-      --bg: #eef4fa;
-      --bg-mesh: radial-gradient(circle at 0% 0%, rgba(2, 132, 199, 0.08), transparent 40%),
-                 radial-gradient(circle at 100% 10%, rgba(13, 148, 136, 0.08), transparent 36%);
-      --surface: #ffffff;
-      --surface-2: #f5f9fd;
-      --surface-hover: #ebf3fb;
-      --border: #d9e5f2;
-      --border-strong: #bed2e8;
-
-      --text: #07172e;
-      --text-soft: #2c4663;
-      --muted: #607b96;
-
-      --teal: #0d9488;
-      --sky: #0284c7;
-      --accent-soft: rgba(2, 132, 199, 0.09);
-      --accent-border: rgba(2, 132, 199, 0.3);
-
-      --green: #059669;
-      --green-soft: #ecfdf5;
-      --green-border: #a7f3d0;
-      --green-text: #047857;
-
-      --amber: #d97706;
-      --amber-soft: #fffbeb;
-      --amber-border: #fde68a;
-      --amber-text: #b45309;
-
-      --red: #dc2626;
-      --red-soft: #fef2f2;
-      --red-border: #fecaca;
-      --red-text: #b91c1c;
-
-      --console-bg: #051024;
-      --console-border: #142a4d;
-      --console-text: #cbd5e1;
-
-      --shadow-sm: 0 4px 16px -4px rgba(4, 14, 36, 0.08), 0 1px 3px rgba(4, 14, 36, 0.04);
-      --shadow-md: 0 16px 36px -12px rgba(4, 14, 36, 0.14), 0 4px 12px -4px rgba(4, 14, 36, 0.06);
-      --shadow-glow: 0 10px 26px -6px rgba(2, 132, 199, 0.45);
-      --radius: 16px;
-      --radius-sm: 10px;
-    }
-
-    [data-theme="dark"] {
-      --bg: #050d1c;
-      --bg-mesh: radial-gradient(circle at 12% 0%, rgba(14, 165, 233, 0.14), transparent 42%),
-                 radial-gradient(circle at 88% 8%, rgba(20, 184, 166, 0.12), transparent 38%);
-      --surface: #0b1930;
-      --surface-2: #071224;
-      --surface-hover: #102342;
-      --border: #182d4d;
-      --border-strong: #264470;
-
-      --text: #f1f6fc;
-      --text-soft: #c2d4e8;
-      --muted: #829ab8;
+      --grad-teal-blue-hover: linear-gradient(135deg, #14b8a6 0%, #0ea5e9 100%);
 
       --teal: #14b8a6;
       --sky: #38bdf8;
-      --accent-soft: rgba(56, 189, 248, 0.12);
-      --accent-border: rgba(56, 189, 248, 0.36);
-
       --green: #10b981;
       --green-soft: rgba(16, 185, 129, 0.14);
       --green-border: rgba(16, 185, 129, 0.4);
@@ -90,7 +32,7 @@
 
       --amber: #f59e0b;
       --amber-soft: rgba(245, 158, 11, 0.14);
-      --amber-border: rgba(245, 158, 11, 0.4);
+      --amber-border: rgba(245, 158, 11, 0.42);
       --amber-text: #fcd34d;
 
       --red: #ef4444;
@@ -98,428 +40,417 @@
       --red-border: rgba(239, 68, 68, 0.42);
       --red-text: #fca5a5;
 
-      --console-bg: #030914;
-      --console-border: #132747;
-      --console-text: #cbd5e1;
-
-      --shadow-sm: 0 8px 22px -6px rgba(0, 0, 0, 0.5);
-      --shadow-md: 0 20px 44px -14px rgba(0, 0, 0, 0.7);
+      --mono: "JetBrains Mono", ui-monospace, Menlo, monospace;
+      --display: "Plus Jakarta Sans", "Inter", sans-serif;
+      --sans: "Inter", system-ui, -apple-system, sans-serif;
     }
 
     * { box-sizing: border-box; }
-
-    html, body {
+    html { scroll-behavior: smooth; }
+    body {
       margin: 0;
-      padding: 0;
-      min-height: 100%;
-      background-color: var(--bg);
-      background-image: var(--bg-mesh);
-      background-attachment: fixed;
+      background: var(--bg);
       color: var(--text);
-      font-family: "Inter", system-ui, -apple-system, sans-serif;
+      font-family: var(--sans);
       line-height: 1.5;
       -webkit-font-smoothing: antialiased;
     }
 
-    h1, h2, h3, .font-display {
-      font-family: "Plus Jakarta Sans", "Inter", sans-serif;
-    }
-
     /* =====================================================
-       WELCOME & AUTH GATE SCREEN
+       HERO SECTION (TRAILHEAD EDITORIAL INSPIRED)
     ===================================================== */
-    .welcome-screen {
-      min-height: 100vh;
-      background: var(--grad-hero-mesh);
-      color: #ffffff;
+    .hero {
       position: relative;
-      overflow: hidden;
+      min-height: 100vh;
       display: flex;
       flex-direction: column;
+      justify-content: space-between;
+      overflow: hidden;
+      background: #040b17;
+      border-bottom: 1px solid var(--border);
     }
-    .welcome-grid-bg {
+
+    /* Layered Company Logo Backdrop */
+    .logo-wall {
+      position: absolute;
+      inset: -12% -10%;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      gap: 2.1rem;
+      transform: rotate(-7deg);
+      pointer-events: none;
+      user-select: none;
+      z-index: 0;
+      opacity: 0.22;
+    }
+    .logo-row {
+      display: flex;
+      gap: 2.2rem;
+      white-space: nowrap;
+      will-change: transform;
+    }
+    .logo-row.scroll-left { animation: marqueeLeft 46s linear infinite; }
+    .logo-row.scroll-right { animation: marqueeRight 52s linear infinite; }
+    @keyframes marqueeLeft {
+      0% { transform: translateX(0); }
+      100% { transform: translateX(-50%); }
+    }
+    @keyframes marqueeRight {
+      0% { transform: translateX(-50%); }
+      100% { transform: translateX(0); }
+    }
+    .logo-tile {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.65rem;
+      padding: 0.85rem 1.65rem;
+      border-radius: 10px;
+      border: 1px solid rgba(148, 197, 245, 0.22);
+      background: rgba(10, 28, 56, 0.55);
+      font-family: var(--display);
+      font-size: 1.35rem;
+      font-weight: 800;
+      letter-spacing: -0.02em;
+      color: #dbeafe;
+    }
+    .logo-tile .l-dot {
+      width: 10px;
+      height: 10px;
+      border-radius: 50%;
+      background: var(--grad-teal-blue);
+    }
+
+    /* Deep Navy -> Sky Blue Atmospheric Vignette Overlay */
+    .hero-overlay {
       position: absolute;
       inset: 0;
-      background-image:
-        linear-gradient(rgba(255, 255, 255, 0.04) 1px, transparent 1px),
-        linear-gradient(90deg, rgba(255, 255, 255, 0.04) 1px, transparent 1px);
-      background-size: 48px 48px;
-      mask-image: radial-gradient(ellipse at center, black 35%, transparent 80%);
+      z-index: 1;
+      background:
+        radial-gradient(circle at 78% 22%, rgba(2, 132, 199, 0.34) 0%, transparent 48%),
+        radial-gradient(circle at 20% 78%, rgba(13, 148, 136, 0.24) 0%, transparent 45%),
+        linear-gradient(180deg, rgba(4, 11, 24, 0.82) 0%, rgba(5, 16, 36, 0.62) 48%, rgba(4, 11, 24, 0.94) 100%);
       pointer-events: none;
     }
-    .welcome-nav {
+
+    /* Top Editorial Navbar */
+    .hero-nav {
       position: relative;
-      z-index: 2;
-      max-width: 1280px;
-      width: 100%;
-      margin: 0 auto;
-      padding: 1.35rem 1.75rem;
+      z-index: 10;
       display: flex;
       align-items: center;
       justify-content: space-between;
-      gap: 1rem;
-    }
-    .welcome-main {
-      position: relative;
-      z-index: 2;
-      flex: 1;
-      max-width: 1280px;
-      width: 100%;
-      margin: 0 auto;
-      padding: 1.5rem 1.75rem 3rem;
-      display: grid;
-      grid-template-columns: 1.15fr 0.85fr;
-      gap: 3rem;
-      align-items: center;
-    }
-    @media (max-width: 960px) {
-      .welcome-main {
-        grid-template-columns: 1fr;
-        gap: 2rem;
-        padding-top: 0.75rem;
-      }
-    }
-
-    .hero-eyebrow {
-      display: inline-flex;
-      align-items: center;
-      gap: 0.5rem;
-      padding: 0.38rem 0.85rem;
-      border-radius: 999px;
-      background: rgba(20, 184, 166, 0.16);
-      border: 1px solid rgba(94, 234, 212, 0.35);
-      color: #99f6e4;
-      font-size: 0.76rem;
-      font-weight: 600;
-      letter-spacing: 0.03em;
-      margin-bottom: 1.25rem;
-    }
-    .hero-headline {
-      margin: 0;
-      font-size: clamp(2.35rem, 4.8vw, 3.85rem);
-      font-weight: 800;
-      line-height: 1.08;
-      letter-spacing: -0.03em;
-      color: #ffffff;
-    }
-    .hero-headline .grad-text {
-      background: linear-gradient(95deg, #5eead4 0%, #38bdf8 55%, #bae6fd 100%);
-      -webkit-background-clip: text;
-      -webkit-text-fill-color: transparent;
-      background-clip: text;
-    }
-    .hero-sub {
-      margin: 1.15rem 0 1.85rem;
-      font-size: 1.05rem;
-      color: rgba(224, 242, 254, 0.86);
-      max-width: 560px;
-      line-height: 1.6;
-    }
-
-    .hero-features {
-      display: grid;
-      grid-template-columns: repeat(3, minmax(0, 1fr));
-      gap: 0.8rem;
-      margin-bottom: 2rem;
-    }
-    @media (max-width: 640px) {
-      .hero-features { grid-template-columns: 1fr; }
-    }
-    .hero-feat {
-      background: rgba(255, 255, 255, 0.06);
-      border: 1px solid rgba(255, 255, 255, 0.12);
-      border-radius: 12px;
-      padding: 0.85rem;
-      backdrop-filter: blur(10px);
-    }
-    .hero-feat strong {
-      display: flex;
-      align-items: center;
-      gap: 0.4rem;
-      font-size: 0.82rem;
-      color: #ffffff;
-      margin-bottom: 0.25rem;
-    }
-    .hero-feat svg { color: #2dd4bf; flex-shrink: 0; }
-    .hero-feat span {
-      font-size: 0.74rem;
-      color: rgba(203, 213, 225, 0.82);
-      display: block;
-      line-height: 1.4;
-    }
-
-    .hero-cta-row {
-      display: flex;
-      align-items: center;
-      gap: 0.85rem;
+      gap: 1.25rem;
+      padding: 1.35rem 2.25rem;
+      border-bottom: 1px solid rgba(255, 255, 255, 0.08);
+      backdrop-filter: blur(8px);
+      background: rgba(4, 11, 24, 0.45);
       flex-wrap: wrap;
     }
-    .btn-hero-skip {
-      display: inline-flex;
-      align-items: center;
-      gap: 0.55rem;
-      padding: 0.82rem 1.45rem;
-      border-radius: 11px;
-      border: none;
-      background: var(--grad-teal-blue);
-      color: #ffffff;
-      font-size: 0.94rem;
-      font-weight: 700;
-      font-family: inherit;
-      cursor: pointer;
-      box-shadow: 0 10px 28px -6px rgba(13, 148, 136, 0.55);
-      transition: transform 0.18s ease, box-shadow 0.18s ease;
-    }
-    .btn-hero-skip:hover {
-      transform: translateY(-2px);
-      box-shadow: 0 16px 34px -8px rgba(14, 165, 233, 0.65);
-    }
-    .hero-note {
-      font-size: 0.78rem;
-      color: rgba(186, 230, 253, 0.78);
+    @media (max-width: 820px) {
+      .hero-nav { padding: 1rem 1.25rem; }
     }
 
-    /* Glassmorphic Auth Card */
-    .auth-card {
-      background: rgba(8, 22, 46, 0.72);
-      border: 1px solid rgba(148, 197, 245, 0.22);
-      border-radius: 20px;
-      padding: 1.75rem;
-      backdrop-filter: blur(20px);
-      -webkit-backdrop-filter: blur(20px);
-      box-shadow: 0 28px 60px -15px rgba(0, 0, 0, 0.55), inset 0 1px 0 rgba(255, 255, 255, 0.12);
-    }
-    .auth-tabs {
-      display: grid;
-      grid-template-columns: 1fr 1fr;
-      gap: 0.35rem;
-      background: rgba(3, 10, 24, 0.55);
-      border: 1px solid rgba(255, 255, 255, 0.1);
-      border-radius: 11px;
-      padding: 0.3rem;
-      margin-bottom: 1.35rem;
-    }
-    .auth-tab {
-      padding: 0.55rem;
-      border-radius: 8px;
-      border: none;
-      background: transparent;
-      color: rgba(203, 213, 225, 0.78);
-      font-size: 0.85rem;
-      font-weight: 600;
-      font-family: inherit;
-      cursor: pointer;
-      transition: all 0.16s ease;
-    }
-    .auth-tab.active {
-      background: var(--grad-teal-blue);
-      color: #ffffff;
-      box-shadow: 0 4px 14px -4px rgba(2, 132, 199, 0.5);
-    }
-    .auth-card h2 {
-      margin: 0 0 0.25rem;
-      font-size: 1.25rem;
-      color: #ffffff;
-    }
-    .auth-card .auth-sub {
-      margin: 0 0 1.25rem;
-      font-size: 0.82rem;
-      color: rgba(186, 230, 253, 0.75);
-    }
-    .auth-field { margin-bottom: 0.9rem; }
-    .auth-field label {
-      display: block;
-      font-size: 0.76rem;
-      font-weight: 600;
-      color: #e0f2fe;
-      margin-bottom: 0.32rem;
-    }
-    .auth-field input {
-      width: 100%;
-      padding: 0.68rem 0.85rem;
-      border-radius: 10px;
-      border: 1px solid rgba(148, 197, 245, 0.24);
-      background: rgba(3, 11, 26, 0.6);
-      color: #ffffff;
-      font-size: 0.88rem;
-      font-family: inherit;
-      transition: border-color 0.15s ease, box-shadow 0.15s ease;
-    }
-    .auth-field input::placeholder { color: rgba(148, 163, 184, 0.7); }
-    .auth-field input:focus {
-      outline: none;
-      border-color: #38bdf8;
-      box-shadow: 0 0 0 3px rgba(56, 189, 248, 0.2);
-    }
-    .btn-auth-submit {
-      width: 100%;
-      padding: 0.74rem;
-      border-radius: 10px;
-      border: none;
-      background: var(--grad-teal-blue);
-      color: #ffffff;
-      font-size: 0.9rem;
-      font-weight: 700;
-      font-family: inherit;
-      cursor: pointer;
-      margin-top: 0.35rem;
-      box-shadow: 0 8px 20px -6px rgba(2, 132, 199, 0.55);
-      transition: transform 0.15s ease, filter 0.15s ease;
-    }
-    .btn-auth-submit:hover { transform: translateY(-1px); filter: brightness(1.06); }
-
-    .auth-divider {
+    .nav-brand {
       display: flex;
       align-items: center;
-      gap: 0.75rem;
-      margin: 1.15rem 0;
-      font-size: 0.74rem;
-      color: rgba(186, 230, 253, 0.55);
-      text-transform: uppercase;
-      letter-spacing: 0.08em;
+      gap: 0.7rem;
+      text-decoration: none;
+      color: #fff;
     }
-    .auth-divider::before, .auth-divider::after {
-      content: "";
-      flex: 1;
-      height: 1px;
-      background: rgba(255, 255, 255, 0.14);
-    }
-
-    .btn-auth-skip {
-      width: 100%;
-      padding: 0.7rem;
-      border-radius: 10px;
-      border: 1px solid rgba(186, 230, 253, 0.28);
-      background: rgba(255, 255, 255, 0.07);
-      color: #e0f2fe;
-      font-size: 0.86rem;
-      font-weight: 600;
-      font-family: inherit;
-      cursor: pointer;
-      display: inline-flex;
-      align-items: center;
-      justify-content: center;
-      gap: 0.45rem;
-      transition: background 0.15s ease, border-color 0.15s ease;
-    }
-    .btn-auth-skip:hover {
-      background: rgba(255, 255, 255, 0.14);
-      border-color: rgba(94, 234, 212, 0.6);
-      color: #ffffff;
-    }
-    .auth-privacy {
-      margin-top: 0.9rem;
-      font-size: 0.72rem;
-      color: rgba(148, 163, 184, 0.85);
-      text-align: center;
-    }
-
-    /* =====================================================
-       MAIN APP WORKSPACE
-    ===================================================== */
-    .app-shell {
-      animation: fadeUp 0.32s ease;
-    }
-    @keyframes fadeUp {
-      from { opacity: 0; transform: translateY(8px); }
-      to { opacity: 1; transform: translateY(0); }
-    }
-
-    .hero-header {
-      background: var(--grad-navy-sky);
-      color: #ffffff;
-      position: sticky;
-      top: 0;
-      z-index: 40;
-      border-bottom: 1px solid rgba(255, 255, 255, 0.14);
-      box-shadow: 0 8px 24px -10px rgba(4, 14, 36, 0.45);
-    }
-    .topbar-inner {
-      max-width: 1480px;
-      margin: 0 auto;
-      padding: 0.85rem 1.5rem;
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      gap: 1rem;
-      flex-wrap: wrap;
-    }
-    .brand {
-      display: flex;
-      align-items: center;
-      gap: 0.8rem;
-      cursor: pointer;
-    }
-    .brand-logo {
-      width: 40px;
-      height: 40px;
-      border-radius: 11px;
+    .nav-brand-mark {
+      width: 34px;
+      height: 34px;
+      border-radius: 6px;
       background: var(--grad-teal-blue);
       display: grid;
       place-items: center;
       color: #fff;
-      box-shadow: 0 6px 18px rgba(13, 148, 136, 0.42), inset 0 1px 0 rgba(255, 255, 255, 0.3);
-      flex-shrink: 0;
-    }
-    .brand h1 {
-      margin: 0;
-      font-size: 1.12rem;
       font-weight: 800;
-      letter-spacing: -0.02em;
-      display: flex;
-      align-items: center;
-      gap: 0.45rem;
-      color: #ffffff;
+      font-size: 0.9rem;
     }
-    .brand-tag {
-      font-size: 0.65rem;
-      font-weight: 700;
+    .nav-brand-text strong {
+      display: block;
+      font-family: var(--mono);
+      font-size: 0.86rem;
+      letter-spacing: 0.14em;
       text-transform: uppercase;
-      letter-spacing: 0.06em;
-      padding: 0.16rem 0.5rem;
-      border-radius: 999px;
-      background: rgba(45, 212, 191, 0.2);
-      border: 1px solid rgba(94, 234, 212, 0.45);
-      color: #ccfbf1;
     }
-    .brand p {
-      margin: 0.08rem 0 0;
-      font-size: 0.76rem;
-      color: rgba(224, 242, 254, 0.82);
+    .nav-brand-text span {
+      display: block;
+      font-family: var(--mono);
+      font-size: 0.65rem;
+      letter-spacing: 0.12em;
+      color: rgba(186, 230, 253, 0.7);
+      text-transform: uppercase;
     }
 
-    .topbar-actions {
+    /* 3 Mode Options Centered in Nav */
+    .nav-modes {
       display: flex;
       align-items: center;
-      gap: 0.5rem;
+      gap: 0.4rem;
       flex-wrap: wrap;
     }
+    .nav-mode-btn {
+      background: transparent;
+      border: 1px solid transparent;
+      color: rgba(226, 232, 240, 0.82);
+      font-family: var(--mono);
+      font-size: 0.76rem;
+      font-weight: 600;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      padding: 0.5rem 0.9rem;
+      border-radius: 4px;
+      cursor: pointer;
+      transition: all 0.16s ease;
+    }
+    .nav-mode-btn:hover {
+      color: #ffffff;
+      background: rgba(255, 255, 255, 0.08);
+    }
+    .nav-mode-btn.active {
+      color: #5eead4;
+      border-color: rgba(45, 212, 191, 0.45);
+      background: rgba(13, 148, 136, 0.16);
+    }
+
+    .nav-right {
+      display: flex;
+      align-items: center;
+      gap: 0.6rem;
+    }
+    .nav-auth-btn {
+      background: rgba(255, 255, 255, 0.08);
+      border: 1px solid rgba(255, 255, 255, 0.22);
+      color: #ffffff;
+      font-family: var(--mono);
+      font-size: 0.74rem;
+      font-weight: 600;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      padding: 0.48rem 0.9rem;
+      border-radius: 4px;
+      cursor: pointer;
+      transition: all 0.15s ease;
+    }
+    .nav-auth-btn:hover {
+      background: rgba(255, 255, 255, 0.16);
+      border-color: #38bdf8;
+    }
+
+    /* Hero Center Typography */
+    .hero-body {
+      position: relative;
+      z-index: 5;
+      max-width: 1420px;
+      width: 100%;
+      margin: 0 auto;
+      padding: 3.5rem 2.25rem 2rem;
+      flex: 1;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+    }
+    @media (max-width: 820px) {
+      .hero-body { padding: 2.5rem 1.25rem 1.5rem; }
+    }
+
+    .hero-title {
+      margin: 0;
+      font-family: var(--display);
+      font-size: clamp(3.1rem, 8.2vw, 6.7rem);
+      font-weight: 800;
+      line-height: 0.96;
+      letter-spacing: -0.04em;
+      color: #ffffff;
+      text-shadow: 0 18px 48px rgba(0, 0, 0, 0.55);
+    }
+    .hero-title .accent-word {
+      background: linear-gradient(95deg, #5eead4 0%, #38bdf8 55%, #e0f2fe 100%);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      background-clip: text;
+    }
+    .hero-subline {
+      margin: 1.5rem 0 0;
+      font-family: var(--mono);
+      font-size: clamp(0.75rem, 1.25vw, 0.92rem);
+      letter-spacing: 0.16em;
+      text-transform: uppercase;
+      color: rgba(224, 242, 254, 0.85);
+    }
+
+    /* Hero Bottom Bar (Rooted in India / Outline Prompt / Stacked CTAs) */
+    .hero-footer {
+      position: relative;
+      z-index: 5;
+      max-width: 1420px;
+      width: 100%;
+      margin: 0 auto;
+      padding: 1.5rem 2.25rem 2.5rem;
+      display: grid;
+      grid-template-columns: 1fr auto 1fr;
+      align-items: end;
+      gap: 1.5rem;
+    }
+    @media (max-width: 860px) {
+      .hero-footer {
+        grid-template-columns: 1fr;
+        padding: 1rem 1.25rem 2rem;
+        gap: 1.5rem;
+      }
+    }
+
+    .rooted-badge {
+      display: inline-flex;
+      align-items: flex-start;
+      gap: 0.55rem;
+      font-family: var(--mono);
+      font-size: 0.76rem;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      color: rgba(224, 242, 254, 0.88);
+      line-height: 1.45;
+    }
+    .rooted-badge svg { color: var(--teal); flex-shrink: 0; margin-top: 2px; }
+
+    .outline-scroll {
+      display: inline-flex;
+      align-items: flex-end;
+      gap: 0.6rem;
+      text-decoration: none;
+      cursor: pointer;
+      transition: transform 0.2s ease;
+    }
+    .outline-scroll:hover { transform: translateY(3px); }
+    .outline-text {
+      font-family: var(--display);
+      font-size: clamp(1.35rem, 2.3vw, 2rem);
+      font-weight: 800;
+      line-height: 1.05;
+      color: transparent;
+      -webkit-text-stroke: 1px rgba(224, 242, 254, 0.72);
+      letter-spacing: -0.02em;
+    }
+    .outline-scroll svg { color: #38bdf8; margin-bottom: 4px; }
+
+    .hero-cta-stack {
+      display: flex;
+      flex-direction: column;
+      gap: 0.65rem;
+      justify-self: end;
+      width: 240px;
+    }
+    @media (max-width: 860px) {
+      .hero-cta-stack { justify-self: start; width: 100%; max-width: 290px; }
+    }
+    .cta-solid {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 0.92rem 1.2rem;
+      background: var(--grad-teal-blue);
+      color: #ffffff;
+      border: none;
+      border-radius: 3px;
+      font-family: var(--mono);
+      font-size: 0.78rem;
+      font-weight: 700;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      cursor: pointer;
+      box-shadow: 0 10px 28px -6px rgba(2, 132, 199, 0.55);
+      transition: transform 0.15s ease, filter 0.15s ease;
+    }
+    .cta-solid:hover { transform: translateY(-1px); filter: brightness(1.08); }
+
+    .cta-outline {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 0.86rem 1.2rem;
+      background: rgba(4, 11, 24, 0.55);
+      color: #e0f2fe;
+      border: 1px solid rgba(186, 230, 253, 0.4);
+      border-radius: 3px;
+      font-family: var(--mono);
+      font-size: 0.76rem;
+      font-weight: 600;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      cursor: pointer;
+      backdrop-filter: blur(8px);
+      transition: all 0.15s ease;
+    }
+    .cta-outline:hover {
+      background: rgba(255, 255, 255, 0.1);
+      border-color: #5eead4;
+      color: #ffffff;
+    }
+
+    /* =====================================================
+       DASHBOARD WORKSPACE (CLEAN FULL-WIDTH STUDIO)
+    ===================================================== */
+    .dashboard {
+      max-width: 1420px;
+      margin: 0 auto;
+      padding: 2.5rem 2.25rem 5rem;
+    }
+    @media (max-width: 820px) {
+      .dashboard { padding: 1.5rem 1rem 4rem; }
+    }
+
+    .dash-header {
+      display: flex;
+      align-items: flex-end;
+      justify-content: space-between;
+      gap: 1rem;
+      flex-wrap: wrap;
+      margin-bottom: 1.4rem;
+    }
+    .dash-header h2 {
+      margin: 0;
+      font-family: var(--display);
+      font-size: 1.65rem;
+      font-weight: 800;
+      letter-spacing: -0.025em;
+    }
+    .dash-header p {
+      margin: 0.25rem 0 0;
+      color: var(--muted);
+      font-size: 0.88rem;
+    }
+
     .live-pill {
       display: inline-flex;
       align-items: center;
-      gap: 0.42rem;
-      padding: 0.35rem 0.75rem;
+      gap: 0.45rem;
+      padding: 0.38rem 0.85rem;
       border-radius: 999px;
-      font-size: 0.75rem;
+      font-family: var(--mono);
+      font-size: 0.73rem;
       font-weight: 600;
-      background: rgba(255, 255, 255, 0.1);
-      border: 1px solid rgba(255, 255, 255, 0.2);
-      color: #e0f2fe;
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+      background: var(--surface-2);
+      border: 1px solid var(--border);
+      color: var(--muted);
     }
     .live-pill.running {
-      background: rgba(20, 184, 166, 0.24);
-      border-color: rgba(94, 234, 212, 0.65);
-      color: #ccfbf1;
+      color: #5eead4;
+      border-color: rgba(45, 212, 191, 0.5);
+      background: rgba(13, 148, 136, 0.15);
     }
     .dot {
       width: 7px;
       height: 7px;
       border-radius: 50%;
-      background: #94a3b8;
+      background: var(--muted);
     }
     .live-pill.running .dot {
       background: #2dd4bf;
-      box-shadow: 0 0 0 0 rgba(45, 212, 191, 0.75);
       animation: pulse 1.5s infinite;
     }
     @keyframes pulse {
@@ -528,434 +459,377 @@
       100% { box-shadow: 0 0 0 0 rgba(45, 212, 191, 0); }
     }
 
-    .btn-glass {
-      display: inline-flex;
-      align-items: center;
-      gap: 0.38rem;
-      padding: 0.38rem 0.75rem;
-      border-radius: 8px;
-      font-size: 0.77rem;
-      font-weight: 600;
-      font-family: inherit;
-      color: #ffffff;
-      background: rgba(255, 255, 255, 0.12);
-      border: 1px solid rgba(255, 255, 255, 0.22);
-      text-decoration: none;
-      cursor: pointer;
-      transition: background 0.15s ease, transform 0.15s ease;
-    }
-    .btn-glass:hover {
-      background: rgba(255, 255, 255, 0.22);
-      transform: translateY(-1px);
-    }
-
-    .user-chip {
-      display: inline-flex;
-      align-items: center;
-      gap: 0.45rem;
-      padding: 0.26rem 0.65rem 0.26rem 0.32rem;
-      border-radius: 999px;
-      background: rgba(4, 14, 36, 0.4);
-      border: 1px solid rgba(186, 230, 253, 0.28);
-      font-size: 0.76rem;
-      font-weight: 600;
-      color: #e0f2fe;
-    }
-    .user-avatar {
-      width: 24px;
-      height: 24px;
-      border-radius: 50%;
-      background: var(--grad-teal-blue);
-      display: grid;
-      place-items: center;
-      font-size: 0.68rem;
-      font-weight: 800;
-      color: #fff;
-    }
-
-    /* Trust Strip */
-    .trust-strip {
-      background: var(--surface);
-      border-bottom: 1px solid var(--border);
-      padding: 0.55rem 1.5rem;
-      font-size: 0.78rem;
-      color: var(--text-soft);
-    }
-    .trust-strip-inner {
-      max-width: 1480px;
-      margin: 0 auto;
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      gap: 0.75rem;
-      flex-wrap: wrap;
-    }
-    .trust-items {
-      display: flex;
-      align-items: center;
-      gap: 1.15rem;
-      flex-wrap: wrap;
-    }
-    .trust-item {
-      display: inline-flex;
-      align-items: center;
-      gap: 0.38rem;
-      font-weight: 600;
-    }
-    .trust-item svg { color: var(--teal); flex-shrink: 0; }
-    .trust-disclaimer { font-size: 0.74rem; color: var(--muted); }
-
-    /* Workspace Grid */
-    .layout {
-      display: grid;
-      grid-template-columns: 395px minmax(0, 1fr);
-      gap: 1.35rem;
-      padding: 1.35rem 1.5rem 3.5rem;
-      max-width: 1480px;
-      margin: 0 auto;
-      align-items: start;
-    }
-    @media (max-width: 1020px) {
-      .layout { grid-template-columns: 1fr; padding: 1rem; }
-    }
-
-    .sidebar {
-      position: sticky;
-      top: 82px;
-      max-height: calc(100vh - 98px);
-      overflow-y: auto;
-    }
-    @media (max-width: 1020px) {
-      .sidebar { position: static; max-height: none; }
-    }
-
-    .panel {
+    /* Search Command Studio */
+    .studio-card {
       background: var(--surface);
       border: 1px solid var(--border);
-      border-radius: var(--radius);
-      padding: 1.25rem;
-      box-shadow: var(--shadow-sm);
+      border-radius: 14px;
+      padding: 1.5rem;
+      margin-bottom: 1.5rem;
+      box-shadow: 0 18px 40px -18px rgba(0, 0, 0, 0.7);
     }
 
-    .section-head {
+    .studio-top {
       display: flex;
       align-items: center;
       justify-content: space-between;
-      gap: 0.5rem;
-      margin-bottom: 1rem;
+      gap: 1rem;
+      flex-wrap: wrap;
+      padding-bottom: 1.15rem;
+      margin-bottom: 1.25rem;
+      border-bottom: 1px solid var(--border);
     }
-    h2 {
-      margin: 0;
-      font-size: 1rem;
-      font-weight: 700;
-      letter-spacing: -0.015em;
-      display: flex;
+
+    /* Segmented Mode Tabs */
+    .mode-tabs {
+      display: inline-flex;
+      background: var(--bg);
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      padding: 0.28rem;
+      gap: 0.25rem;
+      flex-wrap: wrap;
+    }
+    .mode-tab {
+      position: relative;
+      cursor: pointer;
+    }
+    .mode-tab input {
+      position: absolute;
+      opacity: 0;
+      pointer-events: none;
+    }
+    .mode-tab span {
+      display: inline-flex;
       align-items: center;
       gap: 0.45rem;
+      padding: 0.5rem 0.95rem;
+      border-radius: 6px;
+      font-size: 0.82rem;
+      font-weight: 600;
+      color: var(--muted);
+      transition: all 0.16s ease;
     }
-    h2 svg { color: var(--sky); }
-    h3 { margin: 0; font-size: 0.92rem; font-weight: 700; }
+    .mode-tab input:checked + span {
+      background: var(--grad-teal-blue);
+      color: #ffffff;
+      box-shadow: 0 4px 14px -4px rgba(2, 132, 199, 0.55);
+    }
+    .bonus-tag {
+      font-family: var(--mono);
+      font-size: 0.65rem;
+      padding: 0.08rem 0.36rem;
+      border-radius: 4px;
+      background: rgba(0, 0, 0, 0.25);
+    }
 
-    /* Quick Preset Pills */
-    .presets-bar {
+    .presets-row {
       display: flex;
       align-items: center;
       gap: 0.4rem;
       flex-wrap: wrap;
-      margin-bottom: 1rem;
-      padding: 0.55rem 0.65rem;
-      border-radius: 10px;
-      background: var(--grad-soft);
-      border: 1px solid var(--accent-border);
     }
-    .presets-label {
-      font-size: 0.71rem;
-      font-weight: 700;
-      color: var(--text-soft);
+    .presets-row .lbl {
+      font-family: var(--mono);
+      font-size: 0.7rem;
       text-transform: uppercase;
-      letter-spacing: 0.05em;
-      margin-right: 0.15rem;
+      letter-spacing: 0.08em;
+      color: var(--muted);
+      margin-right: 0.2rem;
     }
-    .preset-btn {
-      padding: 0.25rem 0.6rem;
-      border-radius: 999px;
+    .preset-chip {
+      background: var(--surface-2);
       border: 1px solid var(--border-strong);
-      background: var(--surface);
       color: var(--text-soft);
-      font-size: 0.73rem;
+      font-size: 0.75rem;
       font-weight: 600;
-      font-family: inherit;
+      padding: 0.32rem 0.7rem;
+      border-radius: 999px;
       cursor: pointer;
       transition: all 0.15s ease;
     }
-    .preset-btn:hover {
+    .preset-chip:hover {
       border-color: var(--teal);
-      color: var(--teal);
-      transform: translateY(-1px);
+      color: #5eead4;
     }
 
-    /* Form Controls */
-    .field { margin-bottom: 0.92rem; }
+    /* Spacious Form Grid */
+    .form-grid-top {
+      display: grid;
+      grid-template-columns: 1.3fr 1.3fr 0.85fr 0.55fr;
+      gap: 0.9rem;
+      margin-bottom: 0.95rem;
+    }
+    .form-grid-bottom {
+      display: grid;
+      grid-template-columns: 1fr auto;
+      gap: 0.9rem;
+      align-items: end;
+    }
+    @media (max-width: 980px) {
+      .form-grid-top { grid-template-columns: 1fr 1fr; }
+      .form-grid-bottom { grid-template-columns: 1fr; }
+    }
+    @media (max-width: 560px) {
+      .form-grid-top { grid-template-columns: 1fr; }
+    }
+
     .field label {
       display: block;
-      font-size: 0.77rem;
+      font-family: var(--mono);
+      font-size: 0.71rem;
       font-weight: 600;
-      margin-bottom: 0.32rem;
-      color: var(--text-soft);
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      color: var(--muted);
+      margin-bottom: 0.35rem;
     }
-    .req-star { color: var(--teal); font-weight: 700; }
-    .hint { font-size: 0.73rem; color: var(--muted); margin-top: 0.26rem; line-height: 1.4; }
-
+    .field label .req { color: var(--teal); }
     input[type="text"],
     input[type="number"],
+    input[type="email"],
+    input[type="password"],
     select,
     textarea {
       width: 100%;
-      padding: 0.6rem 0.78rem;
-      border-radius: var(--radius-sm);
+      padding: 0.68rem 0.85rem;
+      border-radius: 8px;
       border: 1px solid var(--border-strong);
-      background: var(--surface-2);
+      background: var(--bg);
       color: var(--text);
-      font-size: 0.85rem;
-      font-family: inherit;
-      transition: border-color 0.15s ease, box-shadow 0.15s ease, background 0.15s ease;
+      font-size: 0.87rem;
+      font-family: var(--sans);
+      transition: border-color 0.15s ease, box-shadow 0.15s ease;
     }
     input:focus, select:focus, textarea:focus {
       outline: none;
       border-color: var(--sky);
-      background: var(--surface);
-      box-shadow: 0 0 0 3px var(--accent-soft);
+      box-shadow: 0 0 0 3px rgba(56, 189, 248, 0.16);
     }
     textarea { min-height: 78px; resize: vertical; }
 
-    .row-2 {
-      display: grid;
-      grid-template-columns: 1fr 1fr;
-      gap: 0.65rem;
-    }
-    @media (max-width: 520px) {
-      .row-2 { grid-template-columns: 1fr; }
-    }
-
-    .mode-group { display: flex; flex-direction: column; gap: 0.48rem; }
-    .mode-option {
+    .run-actions {
       display: flex;
-      align-items: flex-start;
-      gap: 0.65rem;
-      padding: 0.68rem 0.78rem;
-      border: 1.5px solid var(--border);
-      border-radius: 11px;
-      background: var(--surface-2);
-      cursor: pointer;
-      transition: all 0.16s ease;
-    }
-    .mode-option:hover {
-      border-color: var(--border-strong);
-      background: var(--surface-hover);
-    }
-    .mode-option:has(input:checked) {
-      border-color: var(--teal);
-      background: var(--grad-soft);
-      box-shadow: 0 0 0 1px rgba(13, 148, 136, 0.25);
-    }
-    .mode-option input { margin-top: 0.22rem; accent-color: var(--teal); }
-    .mode-option strong {
-      font-size: 0.84rem;
-      display: flex;
+      gap: 0.55rem;
       align-items: center;
-      gap: 0.42rem;
-      color: var(--text);
     }
-    .mode-pill {
-      font-size: 0.63rem;
-      font-weight: 700;
-      padding: 0.1rem 0.44rem;
-      border-radius: 999px;
-      background: var(--grad-teal-blue);
-      color: #fff;
-      text-transform: uppercase;
-      letter-spacing: 0.04em;
-    }
-    .mode-option span {
-      font-size: 0.73rem;
-      color: var(--muted);
-      display: block;
-      line-height: 1.35;
-      margin-top: 0.12rem;
-    }
-
-    /* Buttons */
-    .btn-row { display: flex; gap: 0.55rem; flex-wrap: wrap; margin-top: 1rem; }
-    button, .btn-link {
+    .btn-run {
       display: inline-flex;
       align-items: center;
       justify-content: center;
-      gap: 0.42rem;
-      padding: 0.65rem 1.05rem;
-      border-radius: var(--radius-sm);
-      border: 1px solid transparent;
-      font-size: 0.85rem;
-      font-weight: 600;
-      font-family: inherit;
-      cursor: pointer;
-      text-decoration: none;
-      transition: all 0.18s ease;
-    }
-    .btn-primary {
+      gap: 0.5rem;
+      padding: 0.72rem 1.55rem;
+      border-radius: 8px;
+      border: none;
       background: var(--grad-teal-blue);
       color: #ffffff;
-      flex: 1;
-      box-shadow: var(--shadow-glow);
+      font-family: var(--mono);
+      font-size: 0.8rem;
+      font-weight: 700;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      cursor: pointer;
+      white-space: nowrap;
+      box-shadow: 0 8px 22px -6px rgba(2, 132, 199, 0.55);
+      transition: transform 0.15s ease, filter 0.15s ease;
     }
-    .btn-primary:hover:not(:disabled) {
-      background: var(--grad-teal-blue-hover);
-      transform: translateY(-1px);
-    }
-    .btn-primary:disabled { opacity: 0.55; cursor: not-allowed; transform: none; box-shadow: none; }
+    .btn-run:hover:not(:disabled) { transform: translateY(-1px); filter: brightness(1.08); }
+    .btn-run:disabled { opacity: 0.5; cursor: not-allowed; }
 
-    .btn-secondary {
-      background: var(--surface-2);
-      color: var(--text);
-      border-color: var(--border-strong);
-    }
-    .btn-secondary:hover:not(:disabled) {
-      border-color: var(--sky);
-      color: var(--sky);
-      background: var(--surface);
-    }
-    .btn-sm { padding: 0.38rem 0.72rem; font-size: 0.77rem; }
-
-    .btn-danger {
+    .btn-stop {
+      padding: 0.72rem 1.1rem;
+      border-radius: 8px;
+      border: 1px solid var(--red-border);
       background: var(--red-soft);
       color: var(--red-text);
-      border-color: var(--red-border);
+      font-family: var(--mono);
+      font-size: 0.78rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      cursor: pointer;
     }
 
-    /* Main Column */
-    .main-col { display: flex; flex-direction: column; gap: 1.15rem; min-width: 0; }
-
-    /* Stepper */
-    .stepper {
-      display: grid;
-      grid-template-columns: repeat(5, 1fr);
-      gap: 0.5rem;
-      margin-bottom: 1rem;
+    .studio-advanced {
+      margin-top: 1rem;
+      border-top: 1px solid var(--border);
+      padding-top: 0.85rem;
     }
-    @media (max-width: 700px) {
-      .stepper { grid-template-columns: repeat(2, 1fr); }
-    }
-    .step {
-      padding: 0.52rem 0.65rem;
-      border-radius: 10px;
-      background: var(--surface-2);
-      border: 1px solid var(--border);
+    .studio-advanced summary {
+      font-family: var(--mono);
       font-size: 0.74rem;
-      font-weight: 600;
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
       color: var(--muted);
+      cursor: pointer;
+      user-select: none;
+    }
+    .studio-advanced summary:hover { color: var(--sky); }
+    .adv-grid {
+      display: grid;
+      grid-template-columns: repeat(5, minmax(0, 1fr));
+      gap: 0.75rem;
+      margin-top: 0.85rem;
+    }
+    @media (max-width: 900px) { .adv-grid { grid-template-columns: 1fr 1fr; } }
+    @media (max-width: 520px) { .adv-grid { grid-template-columns: 1fr; } }
+
+    /* Telemetry Strip */
+    .telemetry-bar {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 1.15rem 1.35rem;
+      margin-bottom: 1.25rem;
+    }
+    .telemetry-top {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 1rem;
+      flex-wrap: wrap;
+      margin-bottom: 0.9rem;
+    }
+    .stepper {
       display: flex;
       align-items: center;
       gap: 0.45rem;
-      transition: all 0.22s ease;
+      flex-wrap: wrap;
     }
-    .step-num {
-      width: 20px;
-      height: 20px;
-      border-radius: 50%;
-      background: var(--border);
-      color: var(--text-soft);
-      display: grid;
-      place-items: center;
-      font-size: 0.69rem;
-      font-weight: 700;
-      flex-shrink: 0;
+    .step {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.38rem;
+      padding: 0.34rem 0.68rem;
+      border-radius: 6px;
+      background: var(--bg);
+      border: 1px solid var(--border);
+      font-family: var(--mono);
+      font-size: 0.7rem;
+      font-weight: 600;
+      text-transform: uppercase;
+      color: var(--muted);
     }
     .step.active {
       border-color: var(--sky);
-      background: var(--grad-soft);
-      color: var(--text);
+      color: #e0f2fe;
+      background: rgba(2, 132, 199, 0.16);
     }
-    .step.active .step-num { background: var(--grad-teal-blue); color: #ffffff; }
     .step.done {
       border-color: var(--green-border);
-      background: var(--green-soft);
       color: var(--green-text);
+      background: var(--green-soft);
     }
-    .step.done .step-num { background: var(--green); color: #ffffff; }
 
-    /* Stats */
-    .stats-bar {
+    .export-group {
+      display: flex;
+      align-items: center;
+      gap: 0.5rem;
+      flex-wrap: wrap;
+    }
+    .btn-export {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.35rem;
+      padding: 0.42rem 0.8rem;
+      border-radius: 6px;
+      border: 1px solid var(--border-strong);
+      background: var(--surface-2);
+      color: var(--text);
+      font-family: var(--mono);
+      font-size: 0.72rem;
+      font-weight: 600;
+      text-transform: uppercase;
+      text-decoration: none;
+      transition: all 0.15s ease;
+    }
+    .btn-export:hover { border-color: var(--teal); color: #5eead4; }
+
+    .metrics-row {
       display: grid;
       grid-template-columns: repeat(5, minmax(0, 1fr));
       gap: 0.65rem;
     }
-    @media (max-width: 700px) {
-      .stats-bar { grid-template-columns: repeat(2, minmax(0, 1fr)); }
-    }
-    .stat-box {
-      background: var(--surface-2);
+    @media (max-width: 720px) { .metrics-row { grid-template-columns: repeat(2, 1fr); } }
+    .metric {
+      background: var(--bg);
       border: 1px solid var(--border);
-      border-top: 3px solid var(--sky);
-      border-radius: 11px;
-      padding: 0.65rem 0.8rem;
+      border-radius: 8px;
+      padding: 0.55rem 0.8rem;
+      display: flex;
+      align-items: baseline;
+      justify-content: space-between;
     }
-    .stat-box:nth-child(odd) { border-top-color: var(--teal); }
-    .stat-box .k {
-      font-size: 0.66rem;
-      font-weight: 700;
-      color: var(--muted);
+    .metric .k {
+      font-family: var(--mono);
+      font-size: 0.67rem;
       text-transform: uppercase;
       letter-spacing: 0.06em;
+      color: var(--muted);
     }
-    .stat-box .v {
-      font-size: 1.35rem;
+    .metric .v {
+      font-family: var(--display);
+      font-size: 1.2rem;
       font-weight: 800;
       font-variant-numeric: tabular-nums;
-      margin-top: 0.14rem;
       color: var(--text);
     }
 
-    /* Live Agent Banner */
-    .agent-links { display: flex; flex-wrap: wrap; gap: 0.55rem; margin-top: 0.85rem; }
+    .agent-links { display: flex; flex-wrap: wrap; gap: 0.5rem; margin-top: 0.85rem; }
     .agent-pill {
       display: inline-flex;
       align-items: center;
-      gap: 0.48rem;
-      background: var(--grad-navy-sky);
-      border: 1px solid rgba(56, 189, 248, 0.5);
-      color: #ffffff;
-      padding: 0.5rem 0.95rem;
+      gap: 0.45rem;
+      padding: 0.44rem 0.9rem;
       border-radius: 999px;
-      font-size: 0.8rem;
+      background: var(--grad-navy-sky);
+      border: 1px solid rgba(56, 189, 248, 0.55);
+      color: #ffffff;
+      font-family: var(--mono);
+      font-size: 0.74rem;
       font-weight: 600;
       text-decoration: none;
-      box-shadow: var(--shadow-glow);
-      transition: transform 0.15s ease;
     }
-    .agent-pill:hover { transform: translateY(-1px); }
     .agent-dot {
-      width: 8px;
-      height: 8px;
+      width: 7px;
+      height: 7px;
       border-radius: 50%;
       background: #2dd4bf;
       animation: pulse 1.5s infinite;
     }
 
-    .coverage-bar { display: flex; flex-wrap: wrap; gap: 0.45rem; margin-top: 0.8rem; }
-    .cov-chip {
-      font-size: 0.74rem;
-      font-weight: 500;
-      padding: 0.28rem 0.65rem;
-      border-radius: 999px;
-      background: var(--surface-2);
+    .log-drawer {
+      margin-top: 0.85rem;
+      background: var(--bg);
       border: 1px solid var(--border);
-      color: var(--text-soft);
+      border-radius: 8px;
+      padding: 0.5rem 0.75rem;
     }
-    .cov-chip strong { color: var(--text); font-weight: 700; font-variant-numeric: tabular-nums; }
+    .log-drawer summary {
+      font-family: var(--mono);
+      font-size: 0.72rem;
+      color: var(--muted);
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+    }
+    .progress-log {
+      max-height: 150px;
+      overflow-y: auto;
+      margin-top: 0.55rem;
+      font-family: var(--mono);
+      font-size: 0.74rem;
+      color: var(--text-soft);
+      border-top: 1px solid var(--border);
+      padding-top: 0.5rem;
+    }
+    .progress-log div { margin-bottom: 0.22rem; word-break: break-word; }
+    .log-stage { color: var(--sky); font-weight: 600; }
 
     .done-banner {
       margin-top: 0.8rem;
-      padding: 0.68rem 0.9rem;
-      border-radius: var(--radius-sm);
+      padding: 0.6rem 0.85rem;
+      border-radius: 8px;
       background: var(--green-soft);
       border: 1px solid var(--green-border);
       color: var(--green-text);
@@ -963,147 +837,150 @@
       font-weight: 600;
     }
 
-    .progress-log {
-      max-height: 138px;
-      overflow-y: auto;
-      background: var(--console-bg);
-      border: 1px solid var(--console-border);
-      border-radius: 11px;
-      padding: 0.72rem 0.88rem;
-      font-size: 0.74rem;
-      font-family: "JetBrains Mono", ui-monospace, Menlo, monospace;
-      color: var(--console-text);
-      margin-top: 0.8rem;
+    /* Filter Bar */
+    .filter-bar {
+      display: flex;
+      align-items: flex-end;
+      justify-content: space-between;
+      gap: 0.75rem;
+      flex-wrap: wrap;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 0.9rem 1.15rem;
+      margin-bottom: 1.25rem;
     }
-    .progress-log div { margin-bottom: 0.24rem; word-break: break-word; }
-    .log-stage { color: #38bdf8; font-weight: 600; }
-
-    /* Filters */
-    .filters-grid {
+    .filter-inputs {
       display: grid;
-      grid-template-columns: repeat(5, minmax(0, 1fr));
-      gap: 0.7rem;
-      align-items: end;
+      grid-template-columns: repeat(5, minmax(120px, 1fr));
+      gap: 0.65rem;
+      flex: 1;
     }
-    @media (max-width: 820px) { .filters-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
-    @media (max-width: 480px) { .filters-grid { grid-template-columns: 1fr; } }
+    @media (max-width: 860px) { .filter-inputs { grid-template-columns: 1fr 1fr; } }
+    @media (max-width: 480px) { .filter-inputs { grid-template-columns: 1fr; } }
     .filter-label {
       display: block;
-      font-size: 0.71rem;
-      font-weight: 700;
-      color: var(--muted);
-      margin-bottom: 0.28rem;
+      font-family: var(--mono);
+      font-size: 0.66rem;
       text-transform: uppercase;
-      letter-spacing: 0.04em;
+      letter-spacing: 0.06em;
+      color: var(--muted);
+      margin-bottom: 0.25rem;
+    }
+    .filter-meta {
+      display: flex;
+      align-items: center;
+      gap: 0.65rem;
+    }
+    .count-pill {
+      font-family: var(--mono);
+      font-size: 0.75rem;
+      color: var(--text-soft);
+      white-space: nowrap;
     }
     input[type="range"] { width: 100%; accent-color: var(--teal); cursor: pointer; }
 
-    /* Result Cards */
-    .results-list { display: flex; flex-direction: column; gap: 1.05rem; }
+    /* 2-Column Results Grid */
+    .results-grid {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 1.15rem;
+    }
+    @media (max-width: 1040px) {
+      .results-grid { grid-template-columns: 1fr; }
+    }
 
     .card {
-      position: relative;
       background: var(--surface);
       border: 1px solid var(--border);
-      border-left: 4px solid var(--sky);
-      border-radius: var(--radius);
+      border-top: 3px solid var(--sky);
+      border-radius: 14px;
       padding: 1.3rem;
-      box-shadow: var(--shadow-sm);
+      display: flex;
+      flex-direction: column;
       transition: transform 0.16s ease, border-color 0.16s ease, box-shadow 0.16s ease;
     }
-    .card.status-open { border-left-color: var(--teal); }
-    .card.status-closed { border-left-color: var(--red); }
-    .card.status-unverified { border-left-color: var(--amber); }
+    .card.status-open { border-top-color: var(--teal); }
+    .card.status-closed { border-top-color: var(--red); }
+    .card.status-unverified { border-top-color: var(--amber); }
     .card:hover {
-      box-shadow: var(--shadow-md);
       transform: translateY(-2px);
+      border-color: var(--border-strong);
+      box-shadow: 0 18px 36px -16px rgba(0, 0, 0, 0.75);
     }
 
     .card-head {
       display: flex;
       justify-content: space-between;
       align-items: flex-start;
-      gap: 1rem;
-      flex-wrap: wrap;
+      gap: 0.85rem;
     }
     .card-title-group {
       display: flex;
       align-items: flex-start;
-      gap: 0.85rem;
+      gap: 0.8rem;
       min-width: 0;
       flex: 1;
     }
     .company-avatar {
-      width: 46px;
-      height: 46px;
-      border-radius: 12px;
+      width: 44px;
+      height: 44px;
+      border-radius: 10px;
       background: var(--grad-navy-sky);
+      border: 1px solid rgba(56, 189, 248, 0.3);
       color: #ffffff;
+      font-family: var(--display);
       font-weight: 800;
-      font-size: 0.95rem;
+      font-size: 0.92rem;
       display: grid;
       place-items: center;
       flex-shrink: 0;
-      box-shadow: 0 6px 14px -4px rgba(4, 14, 36, 0.32);
     }
     .card-title {
       margin: 0;
-      font-size: 1.12rem;
-      font-weight: 700;
-      letter-spacing: -0.015em;
-      color: var(--text);
-      line-height: 1.28;
+      font-family: var(--display);
+      font-size: 1.08rem;
+      font-weight: 800;
+      line-height: 1.25;
+      color: #ffffff;
     }
     .card-sub {
       color: var(--muted);
-      font-size: 0.82rem;
+      font-size: 0.8rem;
       margin-top: 0.22rem;
-      display: flex;
-      flex-wrap: wrap;
-      gap: 0.42rem;
-      align-items: center;
     }
-    .card-company { color: var(--text-soft); font-weight: 700; }
+    .card-company { color: var(--text-soft); font-weight: 600; }
 
-    /* Score Ring */
+    /* Circular Match Ring */
     .score-ring {
       position: relative;
-      width: 60px;
-      height: 60px;
+      width: 56px;
+      height: 56px;
       display: grid;
       place-items: center;
       flex-shrink: 0;
     }
-    .score-ring svg { transform: rotate(-90deg); width: 60px; height: 60px; }
-    .score-ring .ring-bg { fill: none; stroke: var(--border); stroke-width: 5.5; }
-    .score-ring .ring-fg { fill: none; stroke-width: 5.5; stroke-linecap: round; transition: stroke-dashoffset 0.5s ease; }
+    .score-ring svg { transform: rotate(-90deg); width: 56px; height: 56px; }
+    .score-ring .ring-bg { fill: none; stroke: var(--border); stroke-width: 5; }
+    .score-ring .ring-fg { fill: none; stroke-width: 5; stroke-linecap: round; }
     .score-ring-val { position: absolute; text-align: center; line-height: 1; }
-    .score-ring-val strong {
-      display: block;
-      font-size: 1rem;
-      font-weight: 800;
-      font-variant-numeric: tabular-nums;
-      color: var(--text);
-    }
-    .score-ring-val span {
-      font-size: 0.56rem;
-      font-weight: 700;
-      text-transform: uppercase;
-      color: var(--muted);
-      letter-spacing: 0.04em;
-    }
+    .score-ring-val strong { display: block; font-family: var(--display); font-size: 0.96rem; font-weight: 800; }
+    .score-ring-val span { font-family: var(--mono); font-size: 0.52rem; text-transform: uppercase; color: var(--muted); }
 
-    .badges { display: flex; flex-wrap: wrap; gap: 0.45rem; margin: 0.8rem 0 0.65rem; }
+    .badges { display: flex; flex-wrap: wrap; gap: 0.4rem; margin: 0.85rem 0 0.6rem; }
     .badge {
       display: inline-flex;
       align-items: center;
-      gap: 0.36rem;
-      font-size: 0.73rem;
+      gap: 0.35rem;
+      font-family: var(--mono);
+      font-size: 0.68rem;
       font-weight: 600;
-      padding: 0.24rem 0.64rem;
-      border-radius: 999px;
+      text-transform: uppercase;
+      letter-spacing: 0.04em;
+      padding: 0.22rem 0.58rem;
+      border-radius: 5px;
       border: 1px solid var(--border);
-      background: var(--surface-2);
+      background: var(--bg);
       color: var(--text-soft);
     }
     .badge-dot { width: 6px; height: 6px; border-radius: 50%; background: currentColor; }
@@ -1111,147 +988,253 @@
     .badge.closed { color: var(--red-text); border-color: var(--red-border); background: var(--red-soft); }
     .badge.unverified { color: var(--amber-text); border-color: var(--amber-border); background: var(--amber-soft); }
     .badge.conflict { color: var(--red-text); border-color: var(--red-border); background: var(--red-soft); }
-    .badge.source { color: var(--sky); border-color: var(--accent-border); background: var(--accent-soft); }
+    .badge.source { color: var(--sky); border-color: rgba(56, 189, 248, 0.35); background: rgba(2, 132, 199, 0.12); }
 
-    .rationale { font-size: 0.85rem; color: var(--text-soft); margin: 0.35rem 0 0.2rem; }
-    .verify-line { font-size: 0.74rem; color: var(--muted); }
-
-    .breakdown { display: flex; flex-wrap: wrap; gap: 0.4rem; margin: 0.7rem 0; }
-    .bd-chip {
-      font-size: 0.72rem;
-      padding: 0.2rem 0.55rem;
-      border-radius: 7px;
-      background: var(--surface-2);
-      border: 1px solid var(--border);
-      color: var(--muted);
-      font-variant-numeric: tabular-nums;
-    }
-    .bd-chip strong { color: var(--text); font-weight: 700; }
-    .bd-chip.bonus {
-      background: var(--grad-teal-blue);
-      border-color: transparent;
-      color: #ffffff;
-      font-weight: 600;
-    }
+    .rationale { font-size: 0.84rem; color: var(--text-soft); margin: 0.2rem 0; }
+    .verify-line { font-family: var(--mono); font-size: 0.7rem; color: var(--muted); }
 
     .meta-grid {
       display: grid;
       grid-template-columns: repeat(3, minmax(0, 1fr));
-      gap: 0.65rem 1rem;
+      gap: 0.6rem 0.85rem;
       margin: 0.8rem 0;
-      padding: 0.85rem 0.95rem;
-      background: var(--surface-2);
-      border-radius: 11px;
+      padding: 0.8rem;
+      background: var(--bg);
+      border-radius: 10px;
       border: 1px solid var(--border);
-      font-size: 0.83rem;
+      font-size: 0.81rem;
     }
-    @media (max-width: 640px) { .meta-grid { grid-template-columns: 1fr 1fr; } }
-    @media (max-width: 420px) { .meta-grid { grid-template-columns: 1fr; } }
+    @media (max-width: 520px) { .meta-grid { grid-template-columns: 1fr 1fr; } }
     .meta-item strong {
-      color: var(--muted);
-      font-weight: 700;
       display: block;
-      font-size: 0.67rem;
+      font-family: var(--mono);
+      font-size: 0.63rem;
       text-transform: uppercase;
-      letter-spacing: 0.05em;
-      margin-bottom: 0.14rem;
+      letter-spacing: 0.06em;
+      color: var(--muted);
+      margin-bottom: 0.12rem;
     }
 
     .elig-quote {
-      margin: 0.7rem 0;
-      padding: 0.7rem 0.92rem;
-      border-left: 3.5px solid var(--teal);
-      border-radius: 0 10px 10px 0;
-      background: var(--grad-soft);
-      font-size: 0.82rem;
+      margin: 0.55rem 0;
+      padding: 0.62rem 0.85rem;
+      border-left: 3px solid var(--teal);
+      background: rgba(13, 148, 136, 0.08);
+      border-radius: 0 8px 8px 0;
+      font-size: 0.8rem;
       color: var(--text-soft);
     }
-    .elig-quote strong { color: var(--text); }
 
-    .skills-row { display: flex; flex-wrap: wrap; gap: 0.4rem; margin: 0.65rem 0; }
+    .skills-row { display: flex; flex-wrap: wrap; gap: 0.36rem; margin: 0.55rem 0; }
     .chip {
-      font-size: 0.74rem;
+      font-size: 0.72rem;
       font-weight: 600;
-      padding: 0.22rem 0.58rem;
-      border-radius: 6px;
+      padding: 0.18rem 0.52rem;
+      border-radius: 5px;
       border: 1px solid var(--border);
     }
     .chip.matched { background: var(--green-soft); border-color: var(--green-border); color: var(--green-text); }
     .chip.missing { background: var(--amber-soft); border-color: var(--amber-border); color: var(--amber-text); }
-    .chip.req { background: var(--surface-2); color: var(--text-soft); }
+    .chip.req { background: var(--bg); color: var(--text-soft); }
 
-    details {
-      margin-top: 0.58rem;
-      background: var(--surface-2);
+    .card details {
+      margin-top: 0.5rem;
+      background: var(--bg);
       border: 1px solid var(--border);
-      border-radius: 10px;
-      padding: 0.56rem 0.85rem;
+      border-radius: 8px;
+      padding: 0.48rem 0.75rem;
     }
-    details[open] { border-color: var(--border-strong); }
-    summary {
+    .card summary {
       cursor: pointer;
-      font-size: 0.81rem;
-      font-weight: 600;
+      font-family: var(--mono);
+      font-size: 0.74rem;
       color: var(--text-soft);
       user-select: none;
     }
-    summary:hover { color: var(--sky); }
+    .card summary:hover { color: var(--sky); }
     .proof-list, .resp-list, .source-list, .diag-list {
-      margin: 0.55rem 0 0.15rem;
-      padding-left: 1.2rem;
-      font-size: 0.8rem;
+      margin: 0.45rem 0 0.1rem;
+      padding-left: 1.15rem;
+      font-size: 0.78rem;
       color: var(--text-soft);
     }
-    .proof-list li, .resp-list li, .source-list li, .diag-list li {
-      margin-bottom: 0.34rem;
-      word-break: break-word;
-    }
+    .proof-list li, .resp-list li, .source-list li, .diag-list li { margin-bottom: 0.28rem; word-break: break-word; }
     a { color: var(--sky); }
 
     .card-actions {
       display: flex;
       flex-wrap: wrap;
-      gap: 0.6rem;
+      gap: 0.55rem;
       align-items: center;
-      margin-top: 1rem;
-      padding-top: 0.9rem;
-      border-top: 1px solid var(--border);
+      margin-top: auto;
+      padding-top: 0.95rem;
     }
+    .btn-apply {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.4rem;
+      padding: 0.58rem 1rem;
+      border-radius: 6px;
+      background: var(--grad-teal-blue);
+      color: #ffffff;
+      font-family: var(--mono);
+      font-size: 0.74rem;
+      font-weight: 700;
+      letter-spacing: 0.06em;
+      text-transform: uppercase;
+      text-decoration: none;
+    }
+    .btn-apply:hover { filter: brightness(1.08); }
+    .btn-source {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.35rem;
+      padding: 0.56rem 0.9rem;
+      border-radius: 6px;
+      border: 1px solid var(--border-strong);
+      background: var(--surface-2);
+      color: var(--text-soft);
+      font-family: var(--mono);
+      font-size: 0.73rem;
+      font-weight: 600;
+      text-transform: uppercase;
+      text-decoration: none;
+    }
+    .btn-source:hover { border-color: var(--sky); color: #ffffff; }
 
     .empty-state {
+      grid-column: 1 / -1;
       text-align: center;
-      padding: 3.2rem 1.5rem;
+      padding: 3.5rem 1.5rem;
       color: var(--muted);
       background: var(--surface);
-      border: 1.5px dashed var(--border-strong);
-      border-radius: var(--radius);
-      font-size: 0.9rem;
-    }
-    .empty-icon {
-      width: 52px;
-      height: 52px;
-      margin: 0 auto 0.85rem;
+      border: 1px dashed var(--border-strong);
       border-radius: 14px;
-      background: var(--grad-soft);
-      border: 1px solid var(--accent-border);
-      display: grid;
-      place-items: center;
-      color: var(--sky);
     }
-    .empty-state strong { display: block; color: var(--text); margin-bottom: 0.28rem; font-size: 1.02rem; }
+    .empty-state strong { display: block; color: var(--text); font-family: var(--display); font-size: 1.08rem; margin-bottom: 0.3rem; }
+
+    .diag-panel {
+      margin-top: 1.4rem;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 1rem 1.25rem;
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 0.85rem;
+    }
+    @media (max-width: 760px) { .diag-panel { grid-template-columns: 1fr; } }
+    .diag-panel details {
+      background: var(--bg);
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      padding: 0.55rem 0.8rem;
+    }
+    .diag-panel summary {
+      font-family: var(--mono);
+      font-size: 0.75rem;
+      color: var(--text-soft);
+      cursor: pointer;
+    }
 
     .error-msg {
-      margin-top: 0.7rem;
-      padding: 0.65rem 0.8rem;
-      border-radius: var(--radius-sm);
+      margin-top: 0.75rem;
+      padding: 0.65rem 0.85rem;
+      border-radius: 8px;
       background: var(--red-soft);
       border: 1px solid var(--red-border);
       color: var(--red-text);
       font-size: 0.82rem;
-      font-weight: 500;
     }
-    .hidden { display: none !important; }
 
+    /* =====================================================
+       AUTH MODAL (OPTIONAL, SKIPPABLE)
+    ===================================================== */
+    .modal-backdrop {
+      position: fixed;
+      inset: 0;
+      z-index: 100;
+      background: rgba(3, 8, 18, 0.78);
+      backdrop-filter: blur(10px);
+      display: grid;
+      place-items: center;
+      padding: 1rem;
+    }
+    .modal-card {
+      width: 100%;
+      max-width: 420px;
+      background: var(--surface);
+      border: 1px solid var(--border-strong);
+      border-radius: 16px;
+      padding: 1.65rem;
+      box-shadow: 0 28px 60px rgba(0, 0, 0, 0.65);
+    }
+    .modal-head {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 1rem;
+    }
+    .modal-head h3 { margin: 0; font-family: var(--display); font-size: 1.2rem; }
+    .modal-close {
+      background: transparent;
+      border: none;
+      color: var(--muted);
+      font-size: 1.35rem;
+      cursor: pointer;
+    }
+    .auth-tabs {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 0.3rem;
+      background: var(--bg);
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      padding: 0.25rem;
+      margin-bottom: 1.15rem;
+    }
+    .auth-tab {
+      padding: 0.5rem;
+      border: none;
+      border-radius: 6px;
+      background: transparent;
+      color: var(--muted);
+      font-family: var(--mono);
+      font-size: 0.76rem;
+      font-weight: 600;
+      text-transform: uppercase;
+      cursor: pointer;
+    }
+    .auth-tab.active {
+      background: var(--grad-teal-blue);
+      color: #ffffff;
+    }
+    .modal-field { margin-bottom: 0.85rem; }
+    .modal-field label {
+      display: block;
+      font-family: var(--mono);
+      font-size: 0.7rem;
+      text-transform: uppercase;
+      color: var(--muted);
+      margin-bottom: 0.3rem;
+    }
+    .btn-skip-modal {
+      width: 100%;
+      margin-top: 0.65rem;
+      padding: 0.68rem;
+      border-radius: 8px;
+      border: 1px solid var(--border-strong);
+      background: transparent;
+      color: var(--text-soft);
+      font-family: var(--mono);
+      font-size: 0.75rem;
+      font-weight: 600;
+      text-transform: uppercase;
+      cursor: pointer;
+    }
+    .btn-skip-modal:hover { border-color: var(--teal); color: #5eead4; }
+
+    .hidden { display: none !important; }
     ::-webkit-scrollbar { width: 7px; height: 7px; }
     ::-webkit-scrollbar-track { background: transparent; }
     ::-webkit-scrollbar-thumb { background: var(--border-strong); border-radius: 999px; }
@@ -1260,412 +1243,370 @@
 <body>
 
   <!-- =========================================================
-       1. WELCOME & OPTIONAL AUTH SCREEN
+       1. FULL-BLEED EDITORIAL HERO
   ========================================================== -->
-  <section id="welcome-screen" class="welcome-screen">
-    <div class="welcome-grid-bg" aria-hidden="true"></div>
-
-    <nav class="welcome-nav">
-      <div class="brand">
-        <div class="brand-logo" aria-hidden="true">
-          <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
-            <path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/>
-            <path d="m9 12 2 2 4-4"/>
-          </svg>
-        </div>
-        <div>
-          <h1>Internship Finder <span class="brand-tag">Live Agent</span></h1>
-          <p>Powered by TinyFish Web Agents</p>
-        </div>
+  <section class="hero" id="top">
+    <!-- Angled Company Logo Wall Background -->
+    <div class="logo-wall" aria-hidden="true">
+      <div class="logo-row scroll-left">
+        <div class="logo-tile"><span class="l-dot"></span>Google</div>
+        <div class="logo-tile"><span class="l-dot"></span>Microsoft</div>
+        <div class="logo-tile"><span class="l-dot"></span>J.P. Morgan</div>
+        <div class="logo-tile"><span class="l-dot"></span>Stripe</div>
+        <div class="logo-tile"><span class="l-dot"></span>Atlassian</div>
+        <div class="logo-tile"><span class="l-dot"></span>Amazon</div>
+        <div class="logo-tile"><span class="l-dot"></span>Goldman Sachs</div>
+        <div class="logo-tile"><span class="l-dot"></span>Google</div>
+        <div class="logo-tile"><span class="l-dot"></span>Microsoft</div>
+        <div class="logo-tile"><span class="l-dot"></span>J.P. Morgan</div>
+        <div class="logo-tile"><span class="l-dot"></span>Stripe</div>
+        <div class="logo-tile"><span class="l-dot"></span>Atlassian</div>
+        <div class="logo-tile"><span class="l-dot"></span>Amazon</div>
+        <div class="logo-tile"><span class="l-dot"></span>Goldman Sachs</div>
       </div>
-      <button type="button" id="nav-skip-btn" class="btn-glass">Skip to Finder →</button>
+      <div class="logo-row scroll-right">
+        <div class="logo-tile"><span class="l-dot"></span>NVIDIA</div>
+        <div class="logo-tile"><span class="l-dot"></span>Meta</div>
+        <div class="logo-tile"><span class="l-dot"></span>Uber</div>
+        <div class="logo-tile"><span class="l-dot"></span>Adobe</div>
+        <div class="logo-tile"><span class="l-dot"></span>Razorpay</div>
+        <div class="logo-tile"><span class="l-dot"></span>Flipkart</div>
+        <div class="logo-tile"><span class="l-dot"></span>Morgan Stanley</div>
+        <div class="logo-tile"><span class="l-dot"></span>NVIDIA</div>
+        <div class="logo-tile"><span class="l-dot"></span>Meta</div>
+        <div class="logo-tile"><span class="l-dot"></span>Uber</div>
+        <div class="logo-tile"><span class="l-dot"></span>Adobe</div>
+        <div class="logo-tile"><span class="l-dot"></span>Razorpay</div>
+        <div class="logo-tile"><span class="l-dot"></span>Flipkart</div>
+        <div class="logo-tile"><span class="l-dot"></span>Morgan Stanley</div>
+      </div>
+      <div class="logo-row scroll-left">
+        <div class="logo-tile"><span class="l-dot"></span>Apple</div>
+        <div class="logo-tile"><span class="l-dot"></span>Oracle</div>
+        <div class="logo-tile"><span class="l-dot"></span>Cisco</div>
+        <div class="logo-tile"><span class="l-dot"></span>Swiggy</div>
+        <div class="logo-tile"><span class="l-dot"></span>Zomato</div>
+        <div class="logo-tile"><span class="l-dot"></span>Qualcomm</div>
+        <div class="logo-tile"><span class="l-dot"></span>DE Shaw</div>
+        <div class="logo-tile"><span class="l-dot"></span>Apple</div>
+        <div class="logo-tile"><span class="l-dot"></span>Oracle</div>
+        <div class="logo-tile"><span class="l-dot"></span>Cisco</div>
+        <div class="logo-tile"><span class="l-dot"></span>Swiggy</div>
+        <div class="logo-tile"><span class="l-dot"></span>Zomato</div>
+        <div class="logo-tile"><span class="l-dot"></span>Qualcomm</div>
+        <div class="logo-tile"><span class="l-dot"></span>DE Shaw</div>
+      </div>
+    </div>
+
+    <div class="hero-overlay" aria-hidden="true"></div>
+
+    <!-- Top Nav with 3 Mode Options -->
+    <nav class="hero-nav">
+      <a href="#top" class="nav-brand">
+        <div class="nav-brand-mark">IF</div>
+        <div class="nav-brand-text">
+          <strong>INTERNSHIP FINDER</strong>
+          <span>LIVE AGENT / TINYFISH</span>
+        </div>
+      </a>
+
+      <div class="nav-modes" role="navigation" aria-label="Search Modes">
+        <button type="button" class="nav-mode-btn active" data-nav-mode="hybrid">Hybrid</button>
+        <button type="button" class="nav-mode-btn" data-nav-mode="discover">Discover For Me</button>
+        <button type="button" class="nav-mode-btn" data-nav-mode="target">My Target Companies</button>
+      </div>
+
+      <div class="nav-right">
+        <button type="button" id="open-auth-nav" class="nav-auth-btn">Log In</button>
+      </div>
     </nav>
 
-    <div class="welcome-main">
-      <!-- Left: Hero Copy -->
-      <div>
-        <div class="hero-eyebrow">
-          <span class="dot" style="background:#2dd4bf;"></span>
-          Verified Live Career &amp; ATS Discovery
-        </div>
-        <h1 class="hero-headline">
-          Finding internships <span class="grad-text">made easier.</span>
-        </h1>
-        <p class="hero-sub">
-          Stop digging through stale job boards and hallucinated AI summaries. Discover live openings straight from company career sites and ATS boards—every field backed by verbatim proof quotes and real-time link checks.
-        </p>
+    <!-- Center Display Headline -->
+    <div class="hero-body">
+      <h1 class="hero-title">
+        Internship.<br />
+        <span class="accent-word">Starts here.</span>
+      </h1>
+      <p class="hero-subline">
+        FINDING INTERNSHIPS MADE EASIER. VERIFIED ROLES. LIVE PROOF QUOTES. ZERO HALLUCINATIONS.
+      </p>
+    </div>
 
-        <div class="hero-features">
-          <div class="hero-feat">
-            <strong>
-              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round"><path d="M22 11.08V12a10 10 0 1 1-5.93-9.14"/><polyline points="22 4 12 14.01 9 11.01"/></svg>
-              Proof-Backed Fields
-            </strong>
-            <span>Every stipend, deadline, and batch rule is verified verbatim against the source page.</span>
-          </div>
-          <div class="hero-feat">
-            <strong>
-              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/></svg>
-              Live Status Checks
-            </strong>
-            <span>Shortlisted apply links are re-fetched live (<code>ttl=0</code>) so you never click a closed role.</span>
-          </div>
-          <div class="hero-feat">
-            <strong>
-              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round"><polyline points="22 12 18 12 15 21 9 3 6 12 2 12"/></svg>
-              Transparent Scoring
-            </strong>
-            <span>100-point rubric tailored to your skills, degree, and target companies.</span>
-          </div>
-        </div>
-
-        <div class="hero-cta-row">
-          <button type="button" id="hero-skip-btn" class="btn-hero-skip">
-            Skip &amp; Start Finding
-            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><line x1="5" y1="12" x2="19" y2="12"/><polyline points="12 5 19 12 12 19"/></svg>
-          </button>
-          <span class="hero-note">No account required · Free instant access</span>
-        </div>
+    <!-- Bottom Editorial Footer -->
+    <div class="hero-footer">
+      <div class="rooted-badge">
+        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"/><circle cx="12" cy="10" r="3"/></svg>
+        <div>ROOTED IN INDIA,<br />READY FOR ANYWHERE.</div>
       </div>
 
-      <!-- Right: Glassmorphic Optional Auth Card -->
-      <div class="auth-card">
-        <div class="auth-tabs" role="tablist">
-          <button type="button" class="auth-tab active" data-auth-mode="login">Log In</button>
-          <button type="button" class="auth-tab" data-auth-mode="signup">Sign Up</button>
-        </div>
+      <a href="#workspace" class="outline-scroll">
+        <span class="outline-text">Find your<br />next way in.</span>
+        <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><line x1="12" y1="5" x2="12" y2="19"/><polyline points="19 12 12 19 5 12"/></svg>
+      </a>
 
-        <h2 id="auth-heading">Welcome back</h2>
-        <p id="auth-sub" class="auth-sub">Sign in to personalize your session, or skip right ahead.</p>
-
-        <form id="auth-form">
-          <div id="auth-name-wrap" class="auth-field hidden">
-            <label for="auth-name">Full Name</label>
-            <input id="auth-name" type="text" placeholder="e.g. Jai Singh" autocomplete="name" />
-          </div>
-          <div class="auth-field">
-            <label for="auth-email">Email Address</label>
-            <input id="auth-email" type="email" required placeholder="you@university.edu" autocomplete="email" />
-          </div>
-          <div class="auth-field">
-            <label for="auth-password">Password</label>
-            <input id="auth-password" type="password" required minlength="4" placeholder="••••••••" autocomplete="current-password" />
-          </div>
-
-          <div id="auth-error" class="error-msg hidden" style="margin-bottom:0.75rem;"></div>
-
-          <button id="auth-submit-btn" type="submit" class="btn-auth-submit">Log In &amp; Continue</button>
-        </form>
-
-        <div class="auth-divider">or</div>
-
-        <button type="button" id="card-skip-btn" class="btn-auth-skip">
-          Skip for now — Continue as Guest →
+      <div class="hero-cta-stack">
+        <button type="button" id="hero-start-btn" class="cta-solid">
+          <span>START FINDING</span>
+          <span>↗</span>
         </button>
-
-        <div class="auth-privacy">
-          Session stays strictly in your browser. Zero server-side PII storage.
-        </div>
+        <button type="button" id="hero-auth-btn" class="cta-outline">
+          <span>LOG IN / SIGN UP</span>
+          <span>↗</span>
+        </button>
       </div>
     </div>
   </section>
 
   <!-- =========================================================
-       2. MAIN APP WORKSPACE
+       2. FULL-WIDTH DASHBOARD STUDIO
   ========================================================== -->
-  <div id="app-shell" class="app-shell hidden">
-    <header class="hero-header">
-      <div class="topbar-inner">
-        <div class="brand" id="brand-home-btn" title="Back to Welcome Screen">
-          <div class="brand-logo" aria-hidden="true">
-            <svg width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
-              <path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/>
-              <path d="m9 12 2 2 4-4"/>
-            </svg>
-          </div>
-          <div>
-            <h1>Internship Finder <span class="brand-tag">Live Verified</span></h1>
-            <p>Finding internships made easier · Powered by TinyFish</p>
-          </div>
-        </div>
-
-        <div class="topbar-actions">
-          <span id="live-indicator" class="live-pill"><span class="dot"></span><span id="live-label">Ready</span></span>
-          <a id="export-csv" class="btn-glass hidden" href="#">Export CSV</a>
-          <a id="export-json" class="btn-glass hidden" href="#">Export JSON</a>
-          <button id="theme-toggle" type="button" class="btn-glass">Dark Navy</button>
-          <span id="user-chip" class="user-chip hidden">
-            <span id="user-avatar" class="user-avatar">G</span>
-            <span id="user-name-display">Guest</span>
-          </span>
-          <button id="auth-switch-btn" type="button" class="btn-glass">Log In</button>
-        </div>
+  <main class="dashboard" id="workspace">
+    <div class="dash-header">
+      <div>
+        <h2>Live Discovery Workspace</h2>
+        <p>Every field is verified verbatim against live career pages &amp; ATS boards. Informational only—confirm terms before applying.</p>
       </div>
-    </header>
-
-    <div class="trust-strip">
-      <div class="trust-strip-inner">
-        <div class="trust-items">
-          <span class="trust-item">
-            <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round"><path d="M22 11.08V12a10 10 0 1 1-5.93-9.14"/><polyline points="22 4 12 14.01 9 11.01"/></svg>
-            Verbatim Proof Quotes
-          </span>
-          <span class="trust-item">
-            <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/></svg>
-            Live <code style="font-size:0.74rem;">ttl=0</code> Verification
-          </span>
-          <span class="trust-item">
-            <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="11" width="18" height="11" rx="2" ry="2"/><path d="M7 11V7a5 5 0 0 1 10 0v4"/></svg>
-            PII Stripped Before LLM
-          </span>
-        </div>
-        <div class="trust-disclaimer">
-          Time-stamped &amp; informational only — confirm terms on the official employer page before applying.
-        </div>
-      </div>
+      <span id="live-indicator" class="live-pill"><span class="dot"></span><span id="live-label">Ready</span></span>
     </div>
 
-    <div class="layout">
-      <!-- Left Sidebar -->
-      <aside class="panel sidebar">
-        <div class="section-head">
-          <h2>
-            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></svg>
-            Student Profile &amp; Search
-          </h2>
+    <!-- Search Studio Command Bar -->
+    <section class="studio-card">
+      <form id="search-form">
+        <div class="studio-top">
+          <div class="mode-tabs" role="radiogroup" aria-label="Search Mode">
+            <label class="mode-tab">
+              <input type="radio" name="mode" value="hybrid" checked />
+              <span>Hybrid <em class="bonus-tag">+5</em></span>
+            </label>
+            <label class="mode-tab">
+              <input type="radio" name="mode" value="discover" />
+              <span>Discover for me</span>
+            </label>
+            <label class="mode-tab">
+              <input type="radio" name="mode" value="target" />
+              <span>My target companies</span>
+            </label>
+          </div>
+
+          <div class="presets-row">
+            <span class="lbl">Quick Fill:</span>
+            <button type="button" class="preset-chip" data-preset="backend">Backend</button>
+            <button type="button" class="preset-chip" data-preset="ml">ML / AI</button>
+            <button type="button" class="preset-chip" data-preset="frontend">Frontend</button>
+          </div>
         </div>
 
-        <div class="presets-bar">
-          <span class="presets-label">Quick Fill:</span>
-          <button type="button" class="preset-btn" data-preset="backend">Backend</button>
-          <button type="button" class="preset-btn" data-preset="ml">ML / AI</button>
-          <button type="button" class="preset-btn" data-preset="frontend">Frontend</button>
+        <div class="form-grid-top">
+          <div class="field">
+            <label for="skills">Skills <span class="req">*</span></label>
+            <input id="skills" type="text" required placeholder="Python, FastAPI, SQL, TypeScript" />
+          </div>
+          <div class="field">
+            <label for="roles">Preferred Roles <span class="req">*</span></label>
+            <input id="roles" type="text" required placeholder="Software Engineering Intern, Backend Intern" />
+          </div>
+          <div class="field">
+            <label for="degree">Degree <span class="req">*</span></label>
+            <input id="degree" type="text" required placeholder="B.Tech CSE" />
+          </div>
+          <div class="field">
+            <label for="graduation_year">Grad Year <span class="req">*</span></label>
+            <input id="graduation_year" type="number" min="2024" max="2035" value="2028" required />
+          </div>
         </div>
 
-        <form id="search-form">
-          <div class="field">
-            <label>Search Mode</label>
-            <div class="mode-group">
-              <label class="mode-option">
-                <input type="radio" name="mode" value="hybrid" checked />
-                <div>
-                  <strong>Hybrid <span class="mode-pill">+5 Bonus</span></strong>
-                  <span>Broad live discovery plus your target companies prioritised.</span>
-                </div>
-              </label>
-              <label class="mode-option">
-                <input type="radio" name="mode" value="discover" />
-                <div>
-                  <strong>Discover for me</strong>
-                  <span>Broadest reach across career sites, ATS boards, and platforms; no target list needed.</span>
-                </div>
-              </label>
-              <label class="mode-option">
-                <input type="radio" name="mode" value="target" />
-                <div>
-                  <strong>My target companies</strong>
-                  <span>Focused strictly on your supplied companies or direct career URLs.</span>
-                </div>
-              </label>
-            </div>
-          </div>
-
-          <div class="field">
-            <label for="skills">Skills (comma-separated) <span class="req-star">*</span></label>
-            <input id="skills" type="text" required placeholder="e.g. Python, FastAPI, SQL, TypeScript" />
-          </div>
-
-          <div class="field">
-            <label for="roles">Preferred Roles (comma-separated) <span class="req-star">*</span></label>
-            <input id="roles" type="text" required placeholder="e.g. Software Engineering Intern, Backend Intern" />
-          </div>
-
-          <div class="row-2">
-            <div class="field">
-              <label for="degree">Degree <span class="req-star">*</span></label>
-              <input id="degree" type="text" required placeholder="e.g. B.Tech CSE" />
-            </div>
-            <div class="field">
-              <label for="graduation_year">Graduation Year <span class="req-star">*</span></label>
-              <input id="graduation_year" type="number" min="2024" max="2035" value="2028" required />
-            </div>
-          </div>
-
+        <div class="form-grid-bottom">
           <div class="field" id="targets-wrap">
-            <label for="targets">Target Companies or Career URLs <span id="targets-req" class="hint">(prioritised in Hybrid)</span></label>
-            <input id="targets" type="text" placeholder="e.g. Atlassian, Stripe, https://company.com/careers" />
-            <div class="hint">Comma-separated company names or direct careers URLs.</div>
+            <label for="targets">Target Companies or Careers URLs <span id="targets-req" style="color:var(--teal);">(prioritised in Hybrid)</span></label>
+            <input id="targets" type="text" placeholder="e.g. Stripe, Atlassian, Google, https://company.com/careers" />
           </div>
 
-          <details>
-            <summary>Optional Preferences (rank boost only)</summary>
-            <div style="margin-top:0.75rem;">
-              <div class="row-2">
-                <div class="field">
-                  <label for="pref_location">Preferred Location</label>
-                  <input id="pref_location" type="text" placeholder="e.g. Bengaluru, India" />
-                </div>
-                <div class="field">
-                  <label for="pref_work_mode">Work Mode</label>
-                  <select id="pref_work_mode">
-                    <option value="any">Any</option>
-                    <option value="remote">Remote</option>
-                    <option value="hybrid">Hybrid</option>
-                    <option value="onsite">On-site</option>
-                  </select>
-                </div>
-              </div>
-              <div class="row-2">
-                <div class="field">
-                  <label for="pref_duration">Min Duration (months)</label>
-                  <input id="pref_duration" type="number" min="1" max="24" placeholder="e.g. 2" />
-                </div>
-                <div class="field">
-                  <label for="pref_stipend">Min Stipend (INR/mo)</label>
-                  <input id="pref_stipend" type="number" min="0" step="1000" placeholder="e.g. 25000" />
-                </div>
-              </div>
-              <div class="field" style="margin-bottom:0;">
-                <label for="pref_domains">Preferred Domains (comma-separated)</label>
-                <input id="pref_domains" type="text" placeholder="e.g. Fintech, Cloud, AI" />
-              </div>
+          <div class="run-actions">
+            <button id="submit-btn" type="submit" class="btn-run">Run Live Search ↗</button>
+            <button id="stop-btn" type="button" class="btn-stop hidden">Stop</button>
+          </div>
+        </div>
+
+        <details class="studio-advanced">
+          <summary>+ Optional Preferences &amp; Resume Text (rank boost only · PII stripped before LLM)</summary>
+          <div class="adv-grid">
+            <div class="field">
+              <label for="pref_location">Preferred Location</label>
+              <input id="pref_location" type="text" placeholder="Bengaluru, India" />
             </div>
-          </details>
-
-          <div class="field" style="margin-top:0.9rem;">
-            <label for="resume_text">Resume Text (optional)</label>
-            <textarea id="resume_text" placeholder="Paste plain resume text to refine skill matching..."></textarea>
-            <div class="hint">Emails and phone numbers are stripped before any LLM call.</div>
-          </div>
-
-          <div id="form-error" class="error-msg hidden"></div>
-
-          <div class="btn-row">
-            <button id="submit-btn" type="submit" class="btn-primary">
-              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><polygon points="5 3 19 12 5 21 5 3"/></svg>
-              Run Live Search
-            </button>
-            <button id="stop-btn" type="button" class="btn-danger hidden">Stop</button>
-          </div>
-        </form>
-      </aside>
-
-      <!-- Right Column -->
-      <main class="main-col">
-        <!-- Live Telemetry -->
-        <section class="panel">
-          <div class="section-head">
-            <h2>
-              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><polyline points="22 12 18 12 15 21 9 3 6 12 2 12"/></svg>
-              Live Pipeline Telemetry
-            </h2>
-          </div>
-
-          <div class="stepper" id="pipeline-stepper">
-            <div class="step" data-step="profile"><span class="step-num">1</span>Profile</div>
-            <div class="step" data-step="discovery"><span class="step-num">2</span>Discovery</div>
-            <div class="step" data-step="extraction"><span class="step-num">3</span>Extraction</div>
-            <div class="step" data-step="ranking"><span class="step-num">4</span>Ranking</div>
-            <div class="step" data-step="verification"><span class="step-num">5</span>Live Verify</div>
-          </div>
-
-          <div class="stats-bar">
-            <div class="stat-box"><div class="k">Searches</div><div class="v" id="st-searches">0</div></div>
-            <div class="stat-box"><div class="k">Fetched URLs</div><div class="v" id="st-fetched">0</div></div>
-            <div class="stat-box"><div class="k">Agent Runs</div><div class="v" id="st-agent">0</div></div>
-            <div class="stat-box"><div class="k">LLM Calls</div><div class="v" id="st-llm">0</div></div>
-            <div class="stat-box"><div class="k">Cache Hits</div><div class="v" id="st-cache">0</div></div>
-          </div>
-
-          <div id="agent-live-bar" class="agent-links hidden"></div>
-
-          <div class="coverage-bar" id="coverage-bar">
-            <span class="cov-chip">Official Careers: <strong id="cov-official_careers">0</strong></span>
-            <span class="cov-chip">Employer ATS: <strong id="cov-employer_ats">0</strong></span>
-            <span class="cov-chip">Job Platforms: <strong id="cov-job_platform">0</strong></span>
-            <span class="cov-chip">Other: <strong id="cov-other">0</strong></span>
-          </div>
-
-          <div id="done-banner" class="done-banner hidden"></div>
-
-          <div id="progress-log" class="progress-log">
-            <div><span class="log-stage">[ready]</span> Pick a Quick Fill preset or enter your profile, then click "Run Live Search".</div>
-          </div>
-        </section>
-
-        <!-- Filters -->
-        <section class="panel">
-          <div class="section-head" style="margin-bottom:0.75rem;">
-            <h3>Filter Results (<span id="visible-count">0</span> / <span id="total-count">0</span>)</h3>
-            <button id="reset-filters" type="button" class="btn-secondary btn-sm">Reset Filters</button>
-          </div>
-          <div class="filters-grid">
-            <div>
-              <label for="f-status" class="filter-label">Status</label>
-              <select id="f-status">
-                <option value="all">All</option>
-                <option value="open">Open</option>
-                <option value="unverified">Unverified</option>
-                <option value="closed">Closed</option>
-              </select>
-            </div>
-            <div>
-              <label for="f-work-mode" class="filter-label">Work Mode</label>
-              <select id="f-work-mode">
-                <option value="all">All</option>
+            <div class="field">
+              <label for="pref_work_mode">Work Mode</label>
+              <select id="pref_work_mode">
+                <option value="any">Any</option>
                 <option value="remote">Remote</option>
                 <option value="hybrid">Hybrid</option>
                 <option value="onsite">On-site</option>
-                <option value="not stated">Not stated</option>
               </select>
             </div>
-            <div>
-              <label for="f-location" class="filter-label">Location</label>
-              <input id="f-location" type="text" placeholder="Filter city/country..." />
+            <div class="field">
+              <label for="pref_duration">Min Duration (mo)</label>
+              <input id="pref_duration" type="number" min="1" max="24" placeholder="2" />
             </div>
-            <div>
-              <label for="f-source" class="filter-label">Source Type</label>
-              <select id="f-source">
-                <option value="all">All</option>
-                <option value="official_careers">Official Careers</option>
-                <option value="employer_ats">Employer ATS</option>
-                <option value="job_platform">Job Platform</option>
-                <option value="other">Other</option>
-              </select>
+            <div class="field">
+              <label for="pref_stipend">Min Stipend (INR)</label>
+              <input id="pref_stipend" type="number" min="0" step="1000" placeholder="25000" />
             </div>
-            <div>
-              <label for="f-min-score" class="filter-label">Min Score: <strong id="f-min-score-val">0</strong></label>
-              <input id="f-min-score" type="range" min="0" max="100" value="0" />
+            <div class="field">
+              <label for="pref_domains">Domains</label>
+              <input id="pref_domains" type="text" placeholder="Fintech, Cloud, AI" />
             </div>
           </div>
-        </section>
+          <div class="field" style="margin-top:0.8rem;">
+            <label for="resume_text">Resume Text (plain text, optional)</label>
+            <textarea id="resume_text" placeholder="Paste plain resume text to refine skill matching. Emails and phone numbers are stripped before any LLM call."></textarea>
+          </div>
+        </details>
 
-        <!-- Result Cards -->
-        <section id="results-container" class="results-list">
-          <div class="empty-state">
-            <div class="empty-icon" aria-hidden="true">
-              <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></svg>
-            </div>
-            <strong>Ready to find verified internships</strong>
-            Use a Quick Fill preset or enter your skills on the left, then click <em>Run Live Search</em>.
-          </div>
-        </section>
+        <div id="form-error" class="error-msg hidden"></div>
+      </form>
+    </section>
 
-        <!-- Diagnostics -->
-        <section class="panel">
-          <div class="section-head" style="margin-bottom:0.55rem;">
-            <h3>Pipeline Diagnostics</h3>
-          </div>
-          <details id="failed-panel">
-            <summary>Failed or Blocked Sources (<span id="failed-count">0</span>)</summary>
-            <ul id="failed-list" class="diag-list"></ul>
-          </details>
-          <details id="excluded-panel">
-            <summary>Why Excluded (<span id="excluded-count">0</span>)</summary>
-            <ul id="excluded-list" class="diag-list"></ul>
-          </details>
-        </section>
-      </main>
+    <!-- Compact Live Telemetry Strip -->
+    <section class="telemetry-bar">
+      <div class="telemetry-top">
+        <div class="stepper" id="pipeline-stepper">
+          <span class="step" data-step="profile">1. Profile</span>
+          <span class="step" data-step="discovery">2. Discovery</span>
+          <span class="step" data-step="extraction">3. Extraction</span>
+          <span class="step" data-step="ranking">4. Ranking</span>
+          <span class="step" data-step="verification">5. Live Verify</span>
+        </div>
+
+        <div class="export-group">
+          <a id="export-csv" class="btn-export hidden" href="#">↓ Export CSV</a>
+          <a id="export-json" class="btn-export hidden" href="#">↓ Export JSON</a>
+        </div>
+      </div>
+
+      <div class="metrics-row">
+        <div class="metric"><span class="k">Searches</span><span class="v" id="st-searches">0</span></div>
+        <div class="metric"><span class="k">Fetched</span><span class="v" id="st-fetched">0</span></div>
+        <div class="metric"><span class="k">Agent Runs</span><span class="v" id="st-agent">0</span></div>
+        <div class="metric"><span class="k">LLM Calls</span><span class="v" id="st-llm">0</span></div>
+        <div class="metric"><span class="k">Cache Hits</span><span class="v" id="st-cache">0</span></div>
+      </div>
+
+      <div id="agent-live-bar" class="agent-links hidden"></div>
+      <div id="done-banner" class="done-banner hidden"></div>
+
+      <details class="log-drawer" open>
+        <summary>
+          <span>LIVE PIPELINE LOG</span>
+          <span style="color:var(--sky);">Official: <strong id="cov-official_careers">0</strong> · ATS: <strong id="cov-employer_ats">0</strong> · Platforms: <strong id="cov-job_platform">0</strong> · Other: <strong id="cov-other">0</strong></span>
+        </summary>
+        <div id="progress-log" class="progress-log">
+          <div><span class="log-stage">[ready]</span> Pick a Quick Fill preset or enter your profile, then click "Run Live Search".</div>
+        </div>
+      </details>
+    </section>
+
+    <!-- Horizontal Filter Bar -->
+    <section class="filter-bar">
+      <div class="filter-inputs">
+        <div>
+          <label for="f-status" class="filter-label">Status</label>
+          <select id="f-status">
+            <option value="all">All</option>
+            <option value="open">Open</option>
+            <option value="unverified">Unverified</option>
+            <option value="closed">Closed</option>
+          </select>
+        </div>
+        <div>
+          <label for="f-work-mode" class="filter-label">Work Mode</label>
+          <select id="f-work-mode">
+            <option value="all">All</option>
+            <option value="remote">Remote</option>
+            <option value="hybrid">Hybrid</option>
+            <option value="onsite">On-site</option>
+            <option value="not stated">Not stated</option>
+          </select>
+        </div>
+        <div>
+          <label for="f-location" class="filter-label">Location</label>
+          <input id="f-location" type="text" placeholder="City / country..." />
+        </div>
+        <div>
+          <label for="f-source" class="filter-label">Source Type</label>
+          <select id="f-source">
+            <option value="all">All</option>
+            <option value="official_careers">Official Careers</option>
+            <option value="employer_ats">Employer ATS</option>
+            <option value="job_platform">Job Platform</option>
+            <option value="other">Other</option>
+          </select>
+        </div>
+        <div>
+          <label for="f-min-score" class="filter-label">Min Score: <strong id="f-min-score-val">0</strong></label>
+          <input id="f-min-score" type="range" min="0" max="100" value="0" />
+        </div>
+      </div>
+
+      <div class="filter-meta">
+        <span class="count-pill"><strong id="visible-count">0</strong> / <span id="total-count">0</span> shown</span>
+        <button id="reset-filters" type="button" class="btn-export" style="cursor:pointer;">Reset</button>
+      </div>
+    </section>
+
+    <!-- 2-Column Results Grid -->
+    <section id="results-container" class="results-grid">
+      <div class="empty-state">
+        <strong>No internships loaded yet</strong>
+        Select a mode above, click a Quick Fill preset or enter your skills, and hit <em>Run Live Search</em>.
+      </div>
+    </section>
+
+    <!-- Diagnostics -->
+    <section class="diag-panel">
+      <details id="failed-panel">
+        <summary>FAILED OR BLOCKED SOURCES (<span id="failed-count">0</span>)</summary>
+        <ul id="failed-list" class="diag-list"></ul>
+      </details>
+      <details id="excluded-panel">
+        <summary>WHY EXCLUDED (<span id="excluded-count">0</span>)</summary>
+        <ul id="excluded-list" class="diag-list"></ul>
+      </details>
+    </section>
+  </main>
+
+  <!-- =========================================================
+       3. OPTIONAL SKIPPABLE AUTH MODAL
+  ========================================================== -->
+  <div id="auth-modal" class="modal-backdrop hidden" role="dialog" aria-modal="true" aria-labelledby="modal-title">
+    <div class="modal-card">
+      <div class="modal-head">
+        <h3 id="modal-title">Welcome back</h3>
+        <button type="button" id="close-auth-modal" class="modal-close" aria-label="Close">&times;</button>
+      </div>
+
+      <div class="auth-tabs">
+        <button type="button" class="auth-tab active" data-auth-mode="login">Log In</button>
+        <button type="button" class="auth-tab" data-auth-mode="signup">Sign Up</button>
+      </div>
+
+      <form id="auth-form">
+        <div id="auth-name-wrap" class="modal-field hidden">
+          <label for="auth-name">Full Name</label>
+          <input id="auth-name" type="text" placeholder="e.g. Jai Singh" />
+        </div>
+        <div class="modal-field">
+          <label for="auth-email">Email</label>
+          <input id="auth-email" type="email" required placeholder="you@university.edu" />
+        </div>
+        <div class="modal-field">
+          <label for="auth-password">Password</label>
+          <input id="auth-password" type="password" required minlength="4" placeholder="••••••••" />
+        </div>
+        <div id="auth-error" class="error-msg hidden" style="margin-bottom:0.75rem;"></div>
+        <button id="auth-submit-btn" type="submit" class="btn-run" style="width:100%;">Log In &amp; Start Finding ↗</button>
+      </form>
+
+      <button type="button" id="skip-auth-modal" class="btn-skip-modal">Skip &amp; Continue as Guest →</button>
     </div>
   </div>
 
@@ -1726,45 +1667,48 @@
 
       const $ = (id) => document.getElementById(id);
 
-      /* =====================================================
-         WELCOME & CLIENT-SIDE SESSION AUTH
-      ===================================================== */
-      function enterWorkspace(userObj) {
-        state.user = userObj;
-        try {
-          if (userObj) {
-            sessionStorage.setItem("if_session_user", JSON.stringify(userObj));
-          } else {
-            sessionStorage.setItem("if_session_user", JSON.stringify({ guest: true }));
-          }
-        } catch (_) {}
-
-        renderUserHeader();
-        $("welcome-screen").classList.add("hidden");
-        $("app-shell").classList.remove("hidden");
-        window.scrollTo({ top: 0, behavior: "smooth" });
-      }
-
-      function showWelcomeScreen() {
-        $("app-shell").classList.add("hidden");
-        $("welcome-screen").classList.remove("hidden");
-        window.scrollTo({ top: 0, behavior: "smooth" });
-      }
-
-      function renderUserHeader() {
-        const chip = $("user-chip");
-        const switchBtn = $("auth-switch-btn");
-        if (state.user && !state.user.guest) {
-          const display = state.user.name || state.user.email.split("@")[0];
-          $("user-name-display").textContent = display;
-          $("user-avatar").textContent = display.slice(0, 2).toUpperCase();
-          chip.classList.remove("hidden");
-          switchBtn.textContent = "Sign Out";
-        } else {
-          chip.classList.add("hidden");
-          switchBtn.textContent = "Log In";
+      /* Hero Navigation & Mode Sync */
+      function selectMode(modeValue, shouldScroll) {
+        const radio = document.querySelector(`input[name="mode"][value="${modeValue}"]`);
+        if (radio) radio.checked = true;
+        document.querySelectorAll(".nav-mode-btn").forEach((b) => {
+          b.classList.toggle("active", b.dataset.navMode === modeValue);
+        });
+        syncModeUI();
+        if (shouldScroll) {
+          $("workspace").scrollIntoView({ behavior: "smooth" });
         }
       }
+
+      document.querySelectorAll(".nav-mode-btn").forEach((btn) => {
+        btn.addEventListener("click", () => selectMode(btn.dataset.navMode, true));
+      });
+
+      $("hero-start-btn").addEventListener("click", () => {
+        $("workspace").scrollIntoView({ behavior: "smooth" });
+      });
+
+      /* Auth Modal */
+      function openAuthModal() { $("auth-modal").classList.remove("hidden"); }
+      function closeAuthModal() { $("auth-modal").classList.add("hidden"); }
+
+      $("open-auth-nav").addEventListener("click", () => {
+        if (state.user) {
+          state.user = null;
+          $("open-auth-nav").textContent = "Log In";
+        } else {
+          openAuthModal();
+        }
+      });
+      $("hero-auth-btn").addEventListener("click", openAuthModal);
+      $("close-auth-modal").addEventListener("click", closeAuthModal);
+      $("skip-auth-modal").addEventListener("click", () => {
+        closeAuthModal();
+        $("workspace").scrollIntoView({ behavior: "smooth" });
+      });
+      $("auth-modal").addEventListener("click", (e) => {
+        if (e.target === $("auth-modal")) closeAuthModal();
+      });
 
       document.querySelectorAll(".auth-tab").forEach((tab) => {
         tab.addEventListener("click", () => {
@@ -1772,51 +1716,23 @@
           document.querySelectorAll(".auth-tab").forEach((t) => t.classList.toggle("active", t === tab));
           const isSignup = state.authMode === "signup";
           $("auth-name-wrap").classList.toggle("hidden", !isSignup);
-          $("auth-heading").textContent = isSignup ? "Create your account" : "Welcome back";
-          $("auth-sub").textContent = isSignup
-            ? "Set up a quick browser session, or skip right ahead."
-            : "Sign in to personalize your session, or skip right ahead.";
-          $("auth-submit-btn").textContent = isSignup ? "Sign Up & Continue" : "Log In & Continue";
-          $("auth-error").classList.add("hidden");
+          $("modal-title").textContent = isSignup ? "Create account" : "Welcome back";
+          $("auth-submit-btn").textContent = isSignup ? "Sign Up & Start Finding ↗" : "Log In & Start Finding ↗";
         });
       });
 
       $("auth-form").addEventListener("submit", (e) => {
         e.preventDefault();
-        const err = $("auth-error");
-        err.classList.add("hidden");
         const email = $("auth-email").value.trim();
-        const password = $("auth-password").value;
-        const name = $("auth-name").value.trim();
-
-        if (!email || password.length < 4) {
-          err.textContent = "Please enter a valid email and a password (at least 4 characters).";
-          err.classList.remove("hidden");
-          return;
-        }
-        enterWorkspace({
-          guest: false,
-          email,
-          name: state.authMode === "signup" && name ? name : email.split("@")[0],
-        });
+        const name = $("auth-name").value.trim() || email.split("@")[0];
+        state.user = { email, name };
+        $("open-auth-nav").textContent = `${name} · Sign Out`;
+        closeAuthModal();
+        $("workspace").scrollIntoView({ behavior: "smooth" });
       });
-
-      ["hero-skip-btn", "card-skip-btn", "nav-skip-btn"].forEach((id) => {
-        $(id).addEventListener("click", () => enterWorkspace({ guest: true }));
-      });
-
-      $("auth-switch-btn").addEventListener("click", () => {
-        if (state.user && !state.user.guest) {
-          state.user = null;
-          try { sessionStorage.removeItem("if_session_user"); } catch (_) {}
-        }
-        showWelcomeScreen();
-      });
-
-      $("brand-home-btn").addEventListener("click", showWelcomeScreen);
 
       /* Quick Fill Presets */
-      document.querySelectorAll(".preset-btn").forEach((btn) => {
+      document.querySelectorAll(".preset-chip").forEach((btn) => {
         btn.addEventListener("click", () => {
           const p = PRESETS[btn.dataset.preset];
           if (!p) return;
@@ -1828,28 +1744,11 @@
         });
       });
 
-      /* Theme toggle */
-      function setTheme(theme) {
-        document.documentElement.setAttribute("data-theme", theme);
-        $("theme-toggle").textContent = theme === "light" ? "Dark Navy" : "Light Mode";
-        try { localStorage.setItem("if_theme_v3", theme); } catch (_) {}
-      }
-      try {
-        const savedTheme = localStorage.getItem("if_theme_v3");
-        if (savedTheme === "light" || savedTheme === "dark") setTheme(savedTheme);
-      } catch (_) {}
-      $("theme-toggle").addEventListener("click", () => {
-        const current = document.documentElement.getAttribute("data-theme") || "light";
-        setTheme(current === "light" ? "dark" : "light");
-      });
-
-      /* =====================================================
-         PIPELINE UI HELPERS
-      ===================================================== */
+      /* Pipeline Helpers */
       function setRunningStatus(running, label) {
         const pill = $("live-indicator");
         pill.classList.toggle("running", running);
-        $("live-label").textContent = label || (running ? "Searching live..." : "Ready");
+        $("live-label").textContent = label || (running ? "Searching live" : "Ready");
       }
 
       function mapStageToStep(stage) {
@@ -1898,9 +1797,7 @@
         if (!raw || typeof raw !== "string") return null;
         try {
           const parsed = new URL(raw.trim());
-          if (parsed.protocol === "http:" || parsed.protocol === "https:") {
-            return parsed.href;
-          }
+          if (parsed.protocol === "http:" || parsed.protocol === "https:") return parsed.href;
         } catch (_) {}
         return null;
       }
@@ -1919,10 +1816,10 @@
         const log = $("progress-log");
         const line = document.createElement("div");
         const ts = new Date().toLocaleTimeString();
-        const stageSpan = document.createElement("span");
-        stageSpan.className = "log-stage";
-        stageSpan.textContent = `[${ts}] [${stage}] `;
-        line.appendChild(stageSpan);
+        const span = document.createElement("span");
+        span.className = "log-stage";
+        span.textContent = `[${ts}] [${stage}] `;
+        line.appendChild(span);
         line.appendChild(document.createTextNode(String(message || "")));
         log.appendChild(line);
         log.scrollTop = log.scrollHeight;
@@ -1951,10 +1848,7 @@
       function renderAgentLive() {
         const bar = $("agent-live-bar");
         bar.innerHTML = "";
-        if (state.agentLive.length === 0) {
-          bar.classList.add("hidden");
-          return;
-        }
+        if (state.agentLive.length === 0) { bar.classList.add("hidden"); return; }
         bar.classList.remove("hidden");
         state.agentLive.forEach((item, idx) => {
           const href = safeUrl(item.streaming_url);
@@ -1968,7 +1862,7 @@
           const dot = document.createElement("span");
           dot.className = "agent-dot";
           a.appendChild(dot);
-          a.appendChild(document.createTextNode(`Watch the agent #${idx + 1} ↗`));
+          a.appendChild(document.createTextNode(`WATCH THE AGENT #${idx + 1} ↗`));
           bar.appendChild(a);
         });
       }
@@ -2011,9 +1905,7 @@
       function renderResults() {
         const container = $("results-container");
         const all = Array.from(state.resultsById.values()).sort((a, b) => {
-          if ((b.match_score ?? 0) !== (a.match_score ?? 0)) {
-            return (b.match_score ?? 0) - (a.match_score ?? 0);
-          }
+          if ((b.match_score ?? 0) !== (a.match_score ?? 0)) return (b.match_score ?? 0) - (a.match_score ?? 0);
           return (SOURCE_RANK[a.source_type] ?? 9) - (SOURCE_RANK[b.source_type] ?? 9);
         });
 
@@ -2038,11 +1930,11 @@
         updateExportLinks();
 
         if (all.length === 0) {
-          container.innerHTML = `<div class="empty-state"><strong>No results to display yet</strong>Results will stream in here as soon as pages are fetched and verified.</div>`;
+          container.innerHTML = `<div class="empty-state"><strong>No results yet</strong>Results will appear here live as pages are fetched and verified.</div>`;
           return;
         }
         if (filtered.length === 0) {
-          container.innerHTML = `<div class="empty-state"><strong>No results match your current filters</strong>${all.length} total internships found. Click <em>Reset Filters</em> above to view all.</div>`;
+          container.innerHTML = `<div class="empty-state"><strong>No results match your filters</strong>${all.length} total found. Click Reset to view all.</div>`;
           return;
         }
 
@@ -2052,88 +1944,70 @@
       function renderCardHtml(r) {
         const statusClass = r.status === "open" ? "open" : r.status === "closed" ? "closed" : "unverified";
         const scoreNum = Math.max(0, Math.min(100, Number(r.match_score ?? 0)));
-        const radius = 25;
+        const radius = 23;
         const circumference = 2 * Math.PI * radius;
         const dashOffset = circumference - (scoreNum / 100) * circumference;
 
         const ringColor = r.eligibility_conflict
           ? "#ef4444"
-          : scoreNum >= 75
-          ? "#0d9488"
-          : scoreNum >= 50
-          ? "#0284c7"
-          : "#d97706";
+          : scoreNum >= 75 ? "#14b8a6"
+          : scoreNum >= 50 ? "#38bdf8"
+          : "#f59e0b";
 
         const srcLabel = SOURCE_LABELS[r.source_type] || r.source_type || "Other";
-        const bd = r.score_breakdown || {};
         const applyHref = safeUrl(r.apply_url);
         const prefHref = safeUrl(r.preferred_source);
         const retrieved = r.retrieved_at ? new Date(r.retrieved_at).toLocaleString() : "not stated";
         const confPct = typeof r.confidence === "number" ? `${Math.round(r.confidence * 100)}%` : "n/a";
 
-        const matchedHtml = (r.matched_skills || [])
-          .map((s) => `<span class="chip matched">✓ ${esc(s)}</span>`).join("");
-        const missingHtml = (r.missing_skills || [])
-          .map((s) => `<span class="chip missing">✕ ${esc(s)}</span>`).join("");
+        const matchedHtml = (r.matched_skills || []).map((s) => `<span class="chip matched">✓ ${esc(s)}</span>`).join("");
+        const missingHtml = (r.missing_skills || []).map((s) => `<span class="chip missing">✕ ${esc(s)}</span>`).join("");
         const reqFallbackHtml = (!matchedHtml && !missingHtml && (r.skills_required || []).length)
-          ? r.skills_required.map((s) => `<span class="chip req">${esc(s)}</span>`).join("")
-          : "";
+          ? r.skills_required.map((s) => `<span class="chip req">${esc(s)}</span>`).join("") : "";
 
         const evidenceEntries = Object.entries(r.evidence || {});
         const eligQuote = (r.evidence && r.evidence.eligibility)
-          ? `<div class="elig-quote"><strong>Eligibility quote:</strong> “${esc(r.evidence.eligibility)}”</div>`
-          : "";
+          ? `<div class="elig-quote"><strong>Eligibility quote:</strong> “${esc(r.evidence.eligibility)}”</div>` : "";
 
         const proofHtml = evidenceEntries.length
-          ? `<ul class="proof-list">${evidenceEntries
-              .map(([k, v]) => `<li><strong>${esc(k)}:</strong> “${esc(v)}”</li>`)
-              .join("")}</ul>`
-          : `<div class="hint" style="margin-top:0.35rem;">No verbatim field quotes recorded.</div>`;
+          ? `<ul class="proof-list">${evidenceEntries.map(([k, v]) => `<li><strong>${esc(k)}:</strong> “${esc(v)}”</li>`).join("")}</ul>`
+          : `<div style="font-size:0.76rem;color:var(--muted);margin-top:0.3rem;">No verbatim field quotes recorded.</div>`;
 
         const respHtml = (r.responsibilities || []).length
           ? `<details><summary>Responsibilities (${r.responsibilities.length})</summary><ul class="resp-list">${
               r.responsibilities.map((item) => `<li>${esc(item)}</li>`).join("")
-            }</ul></details>`
-          : "";
+            }</ul></details>` : "";
 
         const links = (r.all_source_urls && r.all_source_urls.length ? r.all_source_urls : [r.source_url])
-          .map((u) => safeUrl(u))
-          .filter(Boolean);
+          .map((u) => safeUrl(u)).filter(Boolean);
         const sourcesHtml = links.length
-          ? `<ul class="source-list">${links
-              .map((u) => `<li><a href="${esc(u)}" target="_blank" rel="noopener noreferrer">${esc(u)}</a></li>`)
-              .join("")}</ul>`
-          : `<div class="hint">No valid HTTP/HTTPS source links.</div>`;
+          ? `<ul class="source-list">${links.map((u) => `<li><a href="${esc(u)}" target="_blank" rel="noopener noreferrer">${esc(u)}</a></li>`).join("")}</ul>`
+          : `<div style="font-size:0.76rem;color:var(--muted);">No valid HTTP/HTTPS source links.</div>`;
 
         const applyBtn = applyHref
-          ? `<a class="btn-link btn-primary" style="flex:0 0 auto;" href="${esc(applyHref)}" target="_blank" rel="noopener noreferrer">Apply on Source ↗</a>`
-          : `<span class="badge unverified"><span class="badge-dot"></span>Apply link: unverified</span>`;
+          ? `<a class="btn-apply" href="${esc(applyHref)}" target="_blank" rel="noopener noreferrer">Apply on Source ↗</a>`
+          : `<span class="badge unverified"><span class="badge-dot"></span>Apply link unverified</span>`;
 
         const prefLink = prefHref
-          ? `<a class="btn-link btn-secondary" href="${esc(prefHref)}" target="_blank" rel="noopener noreferrer">Preferred Source ↗</a>`
-          : "";
+          ? `<a class="btn-source" href="${esc(prefHref)}" target="_blank" rel="noopener noreferrer">Preferred Source ↗</a>` : "";
 
         return `
           <article class="card status-${statusClass}">
             <div class="card-head">
               <div class="card-title-group">
-                <div class="company-avatar" aria-hidden="true">${esc(getInitials(r.company))}</div>
+                <div class="company-avatar">${esc(getInitials(r.company))}</div>
                 <div style="min-width:0;">
                   <h3 class="card-title">${esc(r.role_title)}</h3>
                   <div class="card-sub">
-                    <span class="card-company">${esc(r.company)}</span>
-                    <span>·</span>
-                    <span>${esc(r.source_domain)}</span>
-                    <span>·</span>
-                    <span>Mode: ${esc(r.search_mode)}</span>
+                    <span class="card-company">${esc(r.company)}</span> · ${esc(r.source_domain)} · ${esc(r.search_mode)}
                   </div>
                 </div>
               </div>
 
               <div class="score-ring" title="Match Score: ${esc(scoreNum)} / 100">
-                <svg viewBox="0 0 60 60">
-                  <circle class="ring-bg" cx="30" cy="30" r="${radius}"></circle>
-                  <circle class="ring-fg" cx="30" cy="30" r="${radius}"
+                <svg viewBox="0 0 56 56">
+                  <circle class="ring-bg" cx="28" cy="28" r="${radius}"></circle>
+                  <circle class="ring-fg" cx="28" cy="28" r="${radius}"
                     stroke="${ringColor}"
                     stroke-dasharray="${circumference.toFixed(2)}"
                     stroke-dashoffset="${dashOffset.toFixed(2)}"></circle>
@@ -2146,31 +2020,21 @@
             </div>
 
             <div class="badges">
-              <span class="badge ${statusClass}"><span class="badge-dot"></span>Status: ${esc(r.status)}</span>
+              <span class="badge ${statusClass}"><span class="badge-dot"></span>${esc(r.status)}</span>
               <span class="badge source">${esc(srcLabel)}</span>
-              <span class="badge">Confidence: ${esc(confPct)}</span>
-              ${r.eligibility_conflict ? `<span class="badge conflict">Eligibility Conflict (capped at 30)</span>` : ""}
+              <span class="badge">Conf ${esc(confPct)}</span>
+              ${r.eligibility_conflict ? `<span class="badge conflict">Eligibility Conflict (≤30)</span>` : ""}
             </div>
 
             ${r.match_rationale ? `<div class="rationale">${esc(r.match_rationale)}</div>` : ""}
-            <div class="verify-line">Verification: ${esc(r.confidence_reason || "Pending live check")} · Retrieved: ${esc(retrieved)}</div>
-
-            <div class="breakdown">
-              <span class="bd-chip">Skills <strong>${esc(bd.skills ?? 0)}</strong>/45</span>
-              <span class="bd-chip">Role <strong>${esc(bd.role ?? 0)}</strong>/20</span>
-              <span class="bd-chip">Eligibility <strong>${esc(bd.eligibility ?? 0)}</strong>/15</span>
-              <span class="bd-chip">Location/Mode <strong>${esc(bd.location_mode ?? 0)}</strong>/10</span>
-              <span class="bd-chip">Duration/Stipend <strong>${esc(bd.duration_stipend ?? 0)}</strong>/5</span>
-              <span class="bd-chip">Domain <strong>${esc(bd.domain ?? 0)}</strong>/5</span>
-              ${(bd.target_bonus || 0) > 0 ? `<span class="bd-chip bonus">Target Bonus +${esc(bd.target_bonus)}</span>` : ""}
-            </div>
+            <div class="verify-line">${esc(r.confidence_reason || "Pending live check")} · ${esc(retrieved)}</div>
 
             <div class="meta-grid">
               <div class="meta-item"><strong>Location</strong>${esc(r.location)}</div>
               <div class="meta-item"><strong>Work Mode</strong>${esc(r.work_mode)}</div>
               <div class="meta-item"><strong>Duration</strong>${esc(r.duration)}</div>
               <div class="meta-item"><strong>Stipend</strong>${esc(r.stipend)}</div>
-              <div class="meta-item"><strong>Posting Date</strong>${esc(r.posting_date)}</div>
+              <div class="meta-item"><strong>Posted</strong>${esc(r.posting_date)}</div>
               <div class="meta-item"><strong>Deadline</strong>${esc(r.deadline)}</div>
               <div class="meta-item" style="grid-column:1 / -1;"><strong>Eligibility</strong>${esc(r.eligibility)}</div>
             </div>
@@ -2182,12 +2046,12 @@
             ${respHtml}
 
             <details>
-              <summary>Show proof (${evidenceEntries.length} verified quotes)</summary>
+              <summary>SHOW PROOF (${evidenceEntries.length} VERIFIED QUOTES)</summary>
               ${proofHtml}
             </details>
 
             <details>
-              <summary>All source links (${links.length})</summary>
+              <summary>ALL SOURCE LINKS (${links.length})</summary>
               ${sourcesHtml}
             </details>
 
@@ -2199,16 +2063,10 @@
         `;
       }
 
-      /* =====================================================
-         SSE STREAMING & SEARCH FORM
-      ===================================================== */
+      /* SSE Stream Handling */
       function handleSseEvent(eventType, rawData) {
         let data;
-        try {
-          data = JSON.parse(rawData);
-        } catch (_) {
-          return;
-        }
+        try { data = JSON.parse(rawData); } catch (_) { return; }
         switch (eventType) {
           case "search_started":
             state.searchId = data.search_id || null;
@@ -2225,10 +2083,7 @@
             appendLog("agent", `Live browser session opened for ${data.url || "page"}`);
             break;
           case "result":
-            if (data && data.id) {
-              state.resultsById.set(data.id, data);
-              renderResults();
-            }
+            if (data && data.id) { state.resultsById.set(data.id, data); renderResults(); }
             break;
           case "excluded":
             state.excluded.push(data);
@@ -2258,13 +2113,10 @@
         const reader = response.body.getReader();
         const decoder = new TextDecoder("utf-8");
         let buffer = "";
-
         while (true) {
           const { value, done } = await reader.read();
           if (done) break;
-          buffer += decoder.decode(value, { stream: true });
-
-          buffer = buffer.replace(/\r\n/g, "\n");
+          buffer += decoder.decode(value, { stream: true }).replace(/\r\n/g, "\n");
           let sepIdx;
           while ((sepIdx = buffer.indexOf("\n\n")) !== -1) {
             const rawBlock = buffer.slice(0, sepIdx);
@@ -2272,34 +2124,29 @@
             processSseBlock(rawBlock);
           }
         }
-
         buffer += decoder.decode();
-        if (buffer.trim()) {
-          processSseBlock(buffer.replace(/\r\n/g, "\n"));
-        }
+        if (buffer.trim()) processSseBlock(buffer.replace(/\r\n/g, "\n"));
       }
 
       function processSseBlock(block) {
         let eventType = "message";
         const dataLines = [];
         for (const line of block.split("\n")) {
-          if (line.startsWith("event:")) {
-            eventType = line.slice(6).trim();
-          } else if (line.startsWith("data:")) {
-            dataLines.push(line.slice(5).trim());
-          }
+          if (line.startsWith("event:")) eventType = line.slice(6).trim();
+          else if (line.startsWith("data:")) dataLines.push(line.slice(5).trim());
         }
-        if (dataLines.length > 0) {
-          handleSseEvent(eventType, dataLines.join("\n"));
-        }
+        if (dataLines.length > 0) handleSseEvent(eventType, dataLines.join("\n"));
       }
 
       function syncModeUI() {
         const mode = document.querySelector('input[name="mode"]:checked').value;
+        document.querySelectorAll(".nav-mode-btn").forEach((b) => {
+          b.classList.toggle("active", b.dataset.navMode === mode);
+        });
         const wrap = $("targets-wrap");
         const reqLabel = $("targets-req");
         if (mode === "discover") {
-          wrap.style.opacity = "0.5";
+          wrap.style.opacity = "0.45";
           reqLabel.textContent = "(unused in Discover mode)";
         } else if (mode === "target") {
           wrap.style.opacity = "1";
@@ -2310,9 +2157,7 @@
         }
       }
 
-      document.querySelectorAll('input[name="mode"]').forEach((el) => {
-        el.addEventListener("change", syncModeUI);
-      });
+      document.querySelectorAll('input[name="mode"]').forEach((el) => el.addEventListener("change", syncModeUI));
       syncModeUI();
 
       ["f-status", "f-work-mode", "f-location", "f-source", "f-min-score"].forEach((id) => {
@@ -2403,7 +2248,7 @@
 
         $("submit-btn").disabled = true;
         $("stop-btn").classList.remove("hidden");
-        setRunningStatus(true, "Searching live...");
+        setRunningStatus(true, "Searching live");
 
         try {
           const resp = await fetch("/api/search", {
@@ -2416,9 +2261,7 @@
             const text = await resp.text();
             throw new Error(`HTTP ${resp.status}: ${text.slice(0, 200)}`);
           }
-          if (!resp.body) {
-            throw new Error("Browser did not expose a readable response stream.");
-          }
+          if (!resp.body) throw new Error("Browser did not expose a readable response stream.");
           await readSseStream(resp);
         } catch (err) {
           if (err.name !== "AbortError") {
@@ -2430,9 +2273,7 @@
         } finally {
           $("submit-btn").disabled = false;
           $("stop-btn").classList.add("hidden");
-          if ($("live-indicator").classList.contains("running")) {
-            setRunningStatus(false, "Done");
-          }
+          if ($("live-indicator").classList.contains("running")) setRunningStatus(false, "Done");
           state.controller = null;
         }
       });
