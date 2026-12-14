@@ -1,0 +1,8 @@
+.env
+.venv/
+__pycache__/
+*.pyc
+bounty.pdf
+*.pdf
+.pytest_cache/
+.vscode/

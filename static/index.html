@@ -1,0 +1,1092 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Internship Finder — Live Web Agent</title>
+  <style>
+    :root {
+      --bg: #0f172a;
+      --panel: #1e293b;
+      --panel-2: #0b1220;
+      --border: #334155;
+      --text: #f1f5f9;
+      --muted: #94a3b8;
+      --accent: #38bdf8;
+      --accent-dark: #0284c7;
+      --green: #22c55e;
+      --amber: #f59e0b;
+      --red: #ef4444;
+      --purple: #a78bfa;
+    }
+
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      font-family: system-ui, -apple-system, Segoe UI, Roboto, sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      line-height: 1.45;
+    }
+
+    header {
+      padding: 1rem 1.25rem;
+      border-bottom: 1px solid var(--border);
+      background: var(--panel-2);
+    }
+    header h1 { margin: 0; font-size: 1.25rem; }
+    header p { margin: 0.25rem 0 0; color: var(--muted); font-size: 0.9rem; }
+
+    .notice-banner {
+      background: rgba(56, 189, 248, 0.12);
+      border-bottom: 1px solid rgba(56, 189, 248, 0.3);
+      color: #bae6fd;
+      padding: 0.6rem 1.25rem;
+      font-size: 0.85rem;
+    }
+
+    .layout {
+      display: grid;
+      grid-template-columns: 360px 1fr;
+      gap: 1rem;
+      padding: 1rem 1.25rem 2.5rem;
+      max-width: 1440px;
+      margin: 0 auto;
+    }
+    @media (max-width: 900px) {
+      .layout { grid-template-columns: 1fr; padding: 0.75rem; }
+    }
+
+    .panel {
+      background: var(--panel);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 1rem;
+    }
+
+    h2 { margin: 0 0 0.75rem; font-size: 1.05rem; }
+    h3 { margin: 0 0 0.5rem; font-size: 0.95rem; }
+
+    .field { margin-bottom: 0.8rem; }
+    .field label {
+      display: block;
+      font-size: 0.82rem;
+      font-weight: 600;
+      margin-bottom: 0.25rem;
+      color: #e2e8f0;
+    }
+    .hint { font-size: 0.76rem; color: var(--muted); margin-top: 0.2rem; }
+
+    input[type="text"],
+    input[type="number"],
+    select,
+    textarea {
+      width: 100%;
+      padding: 0.5rem 0.6rem;
+      border-radius: 6px;
+      border: 1px solid var(--border);
+      background: var(--panel-2);
+      color: var(--text);
+      font-size: 0.88rem;
+      font-family: inherit;
+    }
+    textarea { min-height: 82px; resize: vertical; }
+
+    .row-2 {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 0.6rem;
+    }
+    @media (max-width: 520px) {
+      .row-2 { grid-template-columns: 1fr; }
+    }
+
+    .mode-group { display: flex; flex-direction: column; gap: 0.45rem; }
+    .mode-option {
+      display: flex;
+      align-items: flex-start;
+      gap: 0.5rem;
+      padding: 0.5rem 0.6rem;
+      border: 1px solid var(--border);
+      border-radius: 7px;
+      background: var(--panel-2);
+      cursor: pointer;
+    }
+    .mode-option input { margin-top: 0.2rem; }
+    .mode-option strong { font-size: 0.86rem; display: block; }
+    .mode-option span { font-size: 0.76rem; color: var(--muted); display: block; }
+
+    .btn-row { display: flex; gap: 0.5rem; flex-wrap: wrap; margin-top: 0.8rem; }
+    button, .btn-link {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 0.35rem;
+      padding: 0.55rem 0.9rem;
+      border-radius: 7px;
+      border: 1px solid transparent;
+      font-size: 0.86rem;
+      font-weight: 600;
+      cursor: pointer;
+      text-decoration: none;
+    }
+    .btn-primary { background: var(--accent); color: #082f49; flex: 1; }
+    .btn-primary:hover { background: #7dd3fc; }
+    .btn-primary:disabled { opacity: 0.55; cursor: not-allowed; }
+    .btn-secondary { background: var(--panel-2); color: var(--text); border-color: var(--border); }
+    .btn-secondary:hover { border-color: var(--accent); }
+    .btn-secondary:disabled { opacity: 0.45; cursor: not-allowed; }
+    .btn-danger { background: rgba(239, 68, 68, 0.18); color: #fecaca; border-color: rgba(239, 68, 68, 0.45); }
+
+    .main-col { display: flex; flex-direction: column; gap: 1rem; min-width: 0; }
+
+    .stats-bar {
+      display: grid;
+      grid-template-columns: repeat(5, minmax(0, 1fr));
+      gap: 0.5rem;
+    }
+    @media (max-width: 640px) {
+      .stats-bar { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+    }
+    .stat-box {
+      background: var(--panel-2);
+      border: 1px solid var(--border);
+      border-radius: 7px;
+      padding: 0.45rem 0.6rem;
+    }
+    .stat-box .k { font-size: 0.72rem; color: var(--muted); text-transform: uppercase; }
+    .stat-box .v { font-size: 1.05rem; font-weight: 700; }
+
+    .progress-log {
+      max-height: 120px;
+      overflow-y: auto;
+      background: var(--panel-2);
+      border: 1px solid var(--border);
+      border-radius: 7px;
+      padding: 0.5rem 0.65rem;
+      font-size: 0.8rem;
+      font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+      color: #cbd5e1;
+      margin-top: 0.6rem;
+    }
+    .progress-log div { margin-bottom: 0.2rem; }
+
+    .agent-links { display: flex; flex-wrap: wrap; gap: 0.5rem; margin-top: 0.6rem; }
+    .agent-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.35rem;
+      background: rgba(167, 139, 250, 0.16);
+      border: 1px solid rgba(167, 139, 250, 0.5);
+      color: #ddd6fe;
+      padding: 0.35rem 0.65rem;
+      border-radius: 999px;
+      font-size: 0.8rem;
+      text-decoration: none;
+    }
+
+    .coverage-bar {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.45rem;
+      margin-top: 0.6rem;
+    }
+    .cov-chip {
+      font-size: 0.78rem;
+      padding: 0.25rem 0.55rem;
+      border-radius: 999px;
+      background: var(--panel-2);
+      border: 1px solid var(--border);
+      color: #e2e8f0;
+    }
+
+    .filters-grid {
+      display: grid;
+      grid-template-columns: repeat(5, minmax(0, 1fr));
+      gap: 0.55rem;
+      align-items: end;
+    }
+    @media (max-width: 780px) {
+      .filters-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+    }
+    @media (max-width: 480px) {
+      .filters-grid { grid-template-columns: 1fr; }
+    }
+
+    .toolbar-top {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 0.5rem;
+      margin-bottom: 0.75rem;
+    }
+
+    .results-list { display: flex; flex-direction: column; gap: 0.9rem; }
+
+    .card {
+      background: var(--panel);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 1rem;
+    }
+    .card-head {
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-start;
+      gap: 0.75rem;
+      flex-wrap: wrap;
+    }
+    .card-title { margin: 0; font-size: 1.05rem; }
+    .card-sub { color: var(--muted); font-size: 0.84rem; margin-top: 0.15rem; }
+
+    .score-pill {
+      font-size: 1.05rem;
+      font-weight: 800;
+      padding: 0.3rem 0.65rem;
+      border-radius: 8px;
+      background: rgba(56, 189, 248, 0.16);
+      border: 1px solid rgba(56, 189, 248, 0.45);
+      color: #7dd3fc;
+      white-space: nowrap;
+    }
+    .score-pill.conflict {
+      background: rgba(239, 68, 68, 0.16);
+      border-color: rgba(239, 68, 68, 0.5);
+      color: #fca5a5;
+    }
+
+    .badges { display: flex; flex-wrap: wrap; gap: 0.4rem; margin: 0.55rem 0; }
+    .badge {
+      font-size: 0.74rem;
+      font-weight: 600;
+      padding: 0.18rem 0.5rem;
+      border-radius: 999px;
+      border: 1px solid var(--border);
+      background: var(--panel-2);
+    }
+    .badge.open { color: #86efac; border-color: rgba(34, 197, 94, 0.5); background: rgba(34, 197, 94, 0.12); }
+    .badge.closed { color: #fca5a5; border-color: rgba(239, 68, 68, 0.5); background: rgba(239, 68, 68, 0.12); }
+    .badge.unverified { color: #fde68a; border-color: rgba(245, 158, 11, 0.5); background: rgba(245, 158, 11, 0.12); }
+    .badge.conflict { color: #fecaca; border-color: rgba(239, 68, 68, 0.6); background: rgba(239, 68, 68, 0.2); }
+
+    .meta-grid {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 0.45rem 0.75rem;
+      margin: 0.65rem 0;
+      padding: 0.65rem;
+      background: var(--panel-2);
+      border-radius: 7px;
+      border: 1px solid var(--border);
+      font-size: 0.82rem;
+    }
+    @media (max-width: 640px) {
+      .meta-grid { grid-template-columns: 1fr; }
+    }
+    .meta-item strong { color: var(--muted); font-weight: 600; display: block; font-size: 0.73rem; }
+
+    .elig-quote {
+      margin: 0.5rem 0;
+      padding: 0.5rem 0.7rem;
+      border-left: 3px solid var(--accent);
+      background: rgba(56, 189, 248, 0.08);
+      font-size: 0.82rem;
+      color: #e0f2fe;
+    }
+
+    .skills-row { display: flex; flex-wrap: wrap; gap: 0.35rem; margin: 0.4rem 0; }
+    .chip {
+      font-size: 0.74rem;
+      padding: 0.16rem 0.48rem;
+      border-radius: 5px;
+      border: 1px solid var(--border);
+    }
+    .chip.matched { background: rgba(34, 197, 94, 0.14); border-color: rgba(34, 197, 94, 0.45); color: #bbf7d0; }
+    .chip.missing { background: rgba(245, 158, 11, 0.12); border-color: rgba(245, 158, 11, 0.45); color: #fde68a; }
+    .chip.req { background: var(--panel-2); color: #cbd5e1; }
+
+    .breakdown {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.45rem;
+      font-size: 0.76rem;
+      color: var(--muted);
+      margin: 0.45rem 0;
+    }
+
+    details {
+      margin-top: 0.55rem;
+      background: var(--panel-2);
+      border: 1px solid var(--border);
+      border-radius: 7px;
+      padding: 0.45rem 0.65rem;
+    }
+    summary { cursor: pointer; font-size: 0.83rem; font-weight: 600; color: #cbd5e1; }
+    .proof-list, .resp-list, .source-list, .diag-list {
+      margin: 0.45rem 0 0;
+      padding-left: 1.1rem;
+      font-size: 0.8rem;
+      color: #cbd5e1;
+    }
+    .proof-list li, .resp-list li, .source-list li, .diag-list li {
+      margin-bottom: 0.3rem;
+      word-break: break-word;
+    }
+    a { color: var(--accent); }
+
+    .card-actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.5rem;
+      align-items: center;
+      margin-top: 0.75rem;
+    }
+
+    .empty-state {
+      text-align: center;
+      padding: 2rem 1rem;
+      color: var(--muted);
+      border: 1px dashed var(--border);
+      border-radius: 10px;
+      font-size: 0.9rem;
+    }
+    .error-msg {
+      margin-top: 0.5rem;
+      padding: 0.55rem 0.7rem;
+      border-radius: 7px;
+      background: rgba(239, 68, 68, 0.14);
+      border: 1px solid rgba(239, 68, 68, 0.45);
+      color: #fecaca;
+      font-size: 0.84rem;
+    }
+    .hidden { display: none !important; }
+  </style>
+</head>
+<body>
+  <header>
+    <h1>Internship Finder</h1>
+    <p>Live web discovery, verbatim evidence checks, and real-time link verification powered by TinyFish.</p>
+  </header>
+  <div class="notice-banner">
+    Results are time-stamped and informational only. Always confirm eligibility, deadlines, and application terms on the official employer page before applying.
+  </div>
+
+  <div class="layout">
+    <!-- Left Column: Profile & Search Form -->
+    <aside class="panel">
+      <h2>Student Profile &amp; Search</h2>
+      <form id="search-form">
+        <div class="field">
+          <label>Search Mode</label>
+          <div class="mode-group">
+            <label class="mode-option">
+              <input type="radio" name="mode" value="hybrid" checked />
+              <div>
+                <strong>Hybrid (Default)</strong>
+                <span>Broad live discovery plus your target companies prioritised (+5 bonus).</span>
+              </div>
+            </label>
+            <label class="mode-option">
+              <input type="radio" name="mode" value="discover" />
+              <div>
+                <strong>Discover for me</strong>
+                <span>Broadest reach across career sites, ATS boards, and platforms; no target list needed.</span>
+              </div>
+            </label>
+            <label class="mode-option">
+              <input type="radio" name="mode" value="target" />
+              <div>
+                <strong>My target companies</strong>
+                <span>Focused strictly on your supplied companies or career URLs; narrower but higher precision.</span>
+              </div>
+            </label>
+          </div>
+        </div>
+
+        <div class="field">
+          <label for="skills">Skills (comma-separated) *</label>
+          <input id="skills" type="text" required placeholder="e.g. Python, FastAPI, SQL, TypeScript" />
+        </div>
+
+        <div class="field">
+          <label for="roles">Preferred Roles (comma-separated) *</label>
+          <input id="roles" type="text" required placeholder="e.g. Software Engineering Intern, Backend Intern" />
+        </div>
+
+        <div class="row-2">
+          <div class="field">
+            <label for="degree">Degree *</label>
+            <input id="degree" type="text" required placeholder="e.g. B.Tech CSE" />
+          </div>
+          <div class="field">
+            <label for="graduation_year">Graduation Year *</label>
+            <input id="graduation_year" type="number" min="2024" max="2035" value="2028" required />
+          </div>
+        </div>
+
+        <div class="field" id="targets-wrap">
+          <label for="targets">Target Companies or Career URLs <span id="targets-req">(required for Target)</span></label>
+          <input id="targets" type="text" placeholder="e.g. Atlassian, Stripe, https://company.com/careers" />
+          <div class="hint">Comma-separated company names or direct careers URLs.</div>
+        </div>
+
+        <details>
+          <summary>Optional Preferences (rank boost only, never silently excluded)</summary>
+          <div style="margin-top:0.65rem;">
+            <div class="row-2">
+              <div class="field">
+                <label for="pref_location">Preferred Location</label>
+                <input id="pref_location" type="text" placeholder="e.g. Bengaluru, India" />
+              </div>
+              <div class="field">
+                <label for="pref_work_mode">Work Mode</label>
+                <select id="pref_work_mode">
+                  <option value="any">Any</option>
+                  <option value="remote">Remote</option>
+                  <option value="hybrid">Hybrid</option>
+                  <option value="onsite">On-site</option>
+                </select>
+              </div>
+            </div>
+            <div class="row-2">
+              <div class="field">
+                <label for="pref_duration">Min Duration (months)</label>
+                <input id="pref_duration" type="number" min="1" max="24" placeholder="e.g. 2" />
+              </div>
+              <div class="field">
+                <label for="pref_stipend">Min Stipend (INR/mo)</label>
+                <input id="pref_stipend" type="number" min="0" step="1000" placeholder="e.g. 25000" />
+              </div>
+            </div>
+            <div class="field" style="margin-bottom:0;">
+              <label for="pref_domains">Preferred Domains (comma-separated)</label>
+              <input id="pref_domains" type="text" placeholder="e.g. Fintech, Cloud, AI" />
+            </div>
+          </div>
+        </details>
+
+        <div class="field" style="margin-top:0.8rem;">
+          <label for="resume_text">Resume Text (optional)</label>
+          <textarea id="resume_text" placeholder="Paste plain resume text to refine skill matching..."></textarea>
+          <div class="hint">Emails and phone numbers are stripped before any LLM call. Nothing is stored beyond this session.</div>
+        </div>
+
+        <div id="form-error" class="error-msg hidden"></div>
+
+        <div class="btn-row">
+          <button id="submit-btn" type="submit" class="btn-primary">Run Live Search</button>
+          <button id="stop-btn" type="button" class="btn-danger hidden">Stop</button>
+        </div>
+      </form>
+    </aside>
+
+    <!-- Right Column: Live Progress, Filters, Results & Diagnostics -->
+    <main class="main-col">
+      <!-- Live Status & Counters -->
+      <section class="panel">
+        <div class="toolbar-top">
+          <h2 style="margin:0;">Live Pipeline Status</h2>
+          <div class="btn-row" style="margin:0;">
+            <a id="export-csv" class="btn-link btn-secondary hidden" href="#">Export CSV</a>
+            <a id="export-json" class="btn-link btn-secondary hidden" href="#">Export JSON</a>
+          </div>
+        </div>
+
+        <div class="stats-bar">
+          <div class="stat-box"><div class="k">Searches</div><div class="v" id="st-searches">0</div></div>
+          <div class="stat-box"><div class="k">Fetched URLs</div><div class="v" id="st-fetched">0</div></div>
+          <div class="stat-box"><div class="k">Agent Runs</div><div class="v" id="st-agent">0</div></div>
+          <div class="stat-box"><div class="k">LLM Calls</div><div class="v" id="st-llm">0</div></div>
+          <div class="stat-box"><div class="k">Cache Hits</div><div class="v" id="st-cache">0</div></div>
+        </div>
+
+        <div id="agent-live-bar" class="agent-links hidden"></div>
+
+        <div class="coverage-bar" id="coverage-bar">
+          <span class="cov-chip">Official Careers: <strong id="cov-official_careers">0</strong></span>
+          <span class="cov-chip">Employer ATS: <strong id="cov-employer_ats">0</strong></span>
+          <span class="cov-chip">Job Platforms: <strong id="cov-job_platform">0</strong></span>
+          <span class="cov-chip">Other: <strong id="cov-other">0</strong></span>
+        </div>
+
+        <div id="done-banner" class="hint" style="margin-top:0.6rem; color:#e2e8f0;"></div>
+        <div id="progress-log" class="progress-log">
+          <div>Ready. Enter your profile and click "Run Live Search".</div>
+        </div>
+      </section>
+
+      <!-- Filters -->
+      <section class="panel">
+        <h3 style="margin-bottom:0.6rem;">Filter Results (<span id="visible-count">0</span> / <span id="total-count">0</span>)</h3>
+        <div class="filters-grid">
+          <div>
+            <label for="f-status" style="font-size:0.78rem; color:var(--muted);">Status</label>
+            <select id="f-status">
+              <option value="all">All</option>
+              <option value="open">Open</option>
+              <option value="unverified">Unverified</option>
+              <option value="closed">Closed</option>
+            </select>
+          </div>
+          <div>
+            <label for="f-work-mode" style="font-size:0.78rem; color:var(--muted);">Work Mode</label>
+            <select id="f-work-mode">
+              <option value="all">All</option>
+              <option value="remote">Remote</option>
+              <option value="hybrid">Hybrid</option>
+              <option value="onsite">On-site</option>
+              <option value="not stated">Not stated</option>
+            </select>
+          </div>
+          <div>
+            <label for="f-location" style="font-size:0.78rem; color:var(--muted);">Location</label>
+            <input id="f-location" type="text" placeholder="Filter city/country..." />
+          </div>
+          <div>
+            <label for="f-source" style="font-size:0.78rem; color:var(--muted);">Source Type</label>
+            <select id="f-source">
+              <option value="all">All</option>
+              <option value="official_careers">Official Careers</option>
+              <option value="employer_ats">Employer ATS</option>
+              <option value="job_platform">Job Platform</option>
+              <option value="other">Other</option>
+            </select>
+          </div>
+          <div>
+            <label for="f-min-score" style="font-size:0.78rem; color:var(--muted);">Min Score: <strong id="f-min-score-val">0</strong></label>
+            <input id="f-min-score" type="range" min="0" max="100" value="0" style="width:100%;" />
+          </div>
+        </div>
+      </section>
+
+      <!-- Result Cards -->
+      <section id="results-container" class="results-list">
+        <div class="empty-state">No results yet. Run a search to discover and verify live internships.</div>
+      </section>
+
+      <!-- Diagnostics: Failed Sources & Why Excluded -->
+      <section class="panel">
+        <details id="failed-panel">
+          <summary>Failed or Blocked Sources (<span id="failed-count">0</span>)</summary>
+          <ul id="failed-list" class="diag-list"></ul>
+        </details>
+        <details id="excluded-panel">
+          <summary>Why Excluded (<span id="excluded-count">0</span>)</summary>
+          <ul id="excluded-list" class="diag-list"></ul>
+        </details>
+      </section>
+    </main>
+  </div>
+
+  <script>
+    (function () {
+      "use strict";
+
+      const state = {
+        searchId: null,
+        resultsById: new Map(),
+        failedSources: [],
+        excluded: [],
+        agentLive: [],
+        controller: null,
+      };
+
+      const SOURCE_LABELS = {
+        official_careers: "Official Careers",
+        employer_ats: "Employer ATS",
+        job_platform: "Job Platform",
+        other: "Other",
+      };
+
+      const SOURCE_RANK = {
+        official_careers: 0,
+        employer_ats: 1,
+        job_platform: 2,
+        other: 3,
+      };
+
+      const $ = (id) => document.getElementById(id);
+
+      function esc(value) {
+        return String(value ?? "")
+          .replace(/&/g, "&amp;")
+          .replace(/</g, "&lt;")
+          .replace(/>/g, "&gt;")
+          .replace(/"/g, "&quot;")
+          .replace(/'/g, "&#39;");
+      }
+
+      function safeUrl(raw) {
+        if (!raw || typeof raw !== "string") return null;
+        try {
+          const parsed = new URL(raw.trim());
+          if (parsed.protocol === "http:" || parsed.protocol === "https:") {
+            return parsed.href;
+          }
+        } catch (_) {}
+        return null;
+      }
+
+      function splitCsv(raw) {
+        return raw.split(",").map((s) => s.trim()).filter(Boolean);
+      }
+
+      function appendLog(stage, message) {
+        const log = $("progress-log");
+        const line = document.createElement("div");
+        const ts = new Date().toLocaleTimeString();
+        line.textContent = `[${ts}] [${stage}] ${message}`;
+        log.appendChild(line);
+        log.scrollTop = log.scrollHeight;
+      }
+
+      function updateStats(s) {
+        $("st-searches").textContent = String(s.searches ?? 0);
+        $("st-fetched").textContent = String(s.fetched_urls ?? 0);
+        $("st-agent").textContent = String(s.agent_runs ?? 0);
+        $("st-llm").textContent = String(s.llm_calls ?? 0);
+        $("st-cache").textContent = String(s.cache_hits ?? 0);
+      }
+
+      function updateCoverage() {
+        const counts = { official_careers: 0, employer_ats: 0, job_platform: 0, other: 0 };
+        for (const r of state.resultsById.values()) {
+          const k = counts[r.source_type] !== undefined ? r.source_type : "other";
+          counts[k] += 1;
+        }
+        for (const [k, v] of Object.entries(counts)) {
+          const el = $("cov-" + k);
+          if (el) el.textContent = String(v);
+        }
+      }
+
+      function renderAgentLive() {
+        const bar = $("agent-live-bar");
+        bar.innerHTML = "";
+        if (state.agentLive.length === 0) {
+          bar.classList.add("hidden");
+          return;
+        }
+        bar.classList.remove("hidden");
+        state.agentLive.forEach((item, idx) => {
+          const href = safeUrl(item.streaming_url);
+          if (!href) return;
+          const a = document.createElement("a");
+          a.className = "agent-pill";
+          a.href = href;
+          a.target = "_blank";
+          a.rel = "noopener noreferrer";
+          a.textContent = `Watch the agent #${idx + 1}`;
+          a.title = item.url || href;
+          bar.appendChild(a);
+        });
+      }
+
+      function renderDiagnostics() {
+        $("failed-count").textContent = String(state.failedSources.length);
+        const fList = $("failed-list");
+        fList.innerHTML = "";
+        for (const fs of state.failedSources) {
+          const li = document.createElement("li");
+          li.textContent = `[${fs.stage || "error"}] ${fs.url || ""} — ${fs.error || ""}`;
+          fList.appendChild(li);
+        }
+
+        $("excluded-count").textContent = String(state.excluded.length);
+        const eList = $("excluded-list");
+        eList.innerHTML = "";
+        for (const ex of state.excluded) {
+          const li = document.createElement("li");
+          li.textContent = `${ex.title || ex.url || "Listing"} — ${ex.reason || ""}`;
+          eList.appendChild(li);
+        }
+      }
+
+      function updateExportLinks() {
+        const csvBtn = $("export-csv");
+        const jsonBtn = $("export-json");
+        if (state.searchId && state.resultsById.size > 0) {
+          const q = encodeURIComponent(state.searchId);
+          csvBtn.href = `/api/export?search_id=${q}&format=csv`;
+          jsonBtn.href = `/api/export?search_id=${q}&format=json`;
+          csvBtn.classList.remove("hidden");
+          jsonBtn.classList.remove("hidden");
+        } else {
+          csvBtn.classList.add("hidden");
+          jsonBtn.classList.add("hidden");
+        }
+      }
+
+      function renderResults() {
+        const container = $("results-container");
+        const all = Array.from(state.resultsById.values()).sort((a, b) => {
+          if ((b.match_score ?? 0) !== (a.match_score ?? 0)) {
+            return (b.match_score ?? 0) - (a.match_score ?? 0);
+          }
+          return (SOURCE_RANK[a.source_type] ?? 9) - (SOURCE_RANK[b.source_type] ?? 9);
+        });
+
+        const fStatus = $("f-status").value;
+        const fWorkMode = $("f-work-mode").value;
+        const fLoc = $("f-location").value.trim().toLowerCase();
+        const fSource = $("f-source").value;
+        const fMinScore = Number($("f-min-score").value || 0);
+
+        const filtered = all.filter((r) => {
+          if (fStatus !== "all" && r.status !== fStatus) return false;
+          if (fWorkMode !== "all" && (r.work_mode || "not stated").toLowerCase() !== fWorkMode) return false;
+          if (fLoc && !(r.location || "").toLowerCase().includes(fLoc)) return false;
+          if (fSource !== "all" && r.source_type !== fSource) return false;
+          if ((r.match_score ?? 0) < fMinScore) return false;
+          return true;
+        });
+
+        $("total-count").textContent = String(all.length);
+        $("visible-count").textContent = String(filtered.length);
+        updateCoverage();
+        updateExportLinks();
+
+        if (all.length === 0) {
+          container.innerHTML = `<div class="empty-state">No results to display yet.</div>`;
+          return;
+        }
+        if (filtered.length === 0) {
+          container.innerHTML = `<div class="empty-state">No results match your current filters (${all.length} total found).</div>`;
+          return;
+        }
+
+        container.innerHTML = filtered.map(renderCardHtml).join("");
+      }
+
+      function renderCardHtml(r) {
+        const statusClass = r.status === "open" ? "open" : r.status === "closed" ? "closed" : "unverified";
+        const scoreClass = r.eligibility_conflict ? "score-pill conflict" : "score-pill";
+        const srcLabel = SOURCE_LABELS[r.source_type] || r.source_type || "Other";
+        const bd = r.score_breakdown || {};
+        const applyHref = safeUrl(r.apply_url);
+        const prefHref = safeUrl(r.preferred_source);
+        const retrieved = r.retrieved_at ? new Date(r.retrieved_at).toLocaleString() : "not stated";
+        const confPct = typeof r.confidence === "number" ? `${Math.round(r.confidence * 100)}%` : "n/a";
+
+        const matchedHtml = (r.matched_skills || [])
+          .map((s) => `<span class="chip matched">✓ ${esc(s)}</span>`).join("");
+        const missingHtml = (r.missing_skills || [])
+          .map((s) => `<span class="chip missing">✕ ${esc(s)}</span>`).join("");
+        const reqFallbackHtml = (!matchedHtml && !missingHtml && (r.skills_required || []).length)
+          ? r.skills_required.map((s) => `<span class="chip req">${esc(s)}</span>`).join("")
+          : "";
+
+        const evidenceEntries = Object.entries(r.evidence || {});
+        const eligQuote = (r.evidence && r.evidence.eligibility)
+          ? `<div class="elig-quote"><strong>Eligibility quote:</strong> “${esc(r.evidence.eligibility)}”</div>`
+          : "";
+
+        const proofHtml = evidenceEntries.length
+          ? `<ul class="proof-list">${evidenceEntries
+              .map(([k, v]) => `<li><strong>${esc(k)}:</strong> “${esc(v)}”</li>`)
+              .join("")}</ul>`
+          : `<div class="hint" style="margin-top:0.35rem;">No verbatim field quotes recorded.</div>`;
+
+        const respHtml = (r.responsibilities || []).length
+          ? `<details><summary>Responsibilities (${r.responsibilities.length})</summary><ul class="resp-list">${
+              r.responsibilities.map((item) => `<li>${esc(item)}</li>`).join("")
+            }</ul></details>`
+          : "";
+
+        const links = (r.all_source_urls && r.all_source_urls.length ? r.all_source_urls : [r.source_url])
+          .map((u) => safeUrl(u))
+          .filter(Boolean);
+        const sourcesHtml = links.length
+          ? `<ul class="source-list">${links
+              .map((u) => `<li><a href="${esc(u)}" target="_blank" rel="noopener noreferrer">${esc(u)}</a></li>`)
+              .join("")}</ul>`
+          : `<div class="hint">No valid HTTP/HTTPS source links.</div>`;
+
+        const applyBtn = applyHref
+          ? `<a class="btn-link btn-primary" style="flex:0 0 auto;" href="${esc(applyHref)}" target="_blank" rel="noopener noreferrer">Apply on Source ↗</a>`
+          : `<span class="badge unverified">Apply link: unverified</span>`;
+
+        const prefLink = prefHref
+          ? `<a class="btn-link btn-secondary" href="${esc(prefHref)}" target="_blank" rel="noopener noreferrer">Preferred Source ↗</a>`
+          : "";
+
+        return `
+          <article class="card">
+            <div class="card-head">
+              <div>
+                <h3 class="card-title">${esc(r.role_title)}</h3>
+                <div class="card-sub">${esc(r.company)} · ${esc(r.source_domain)} · Mode: ${esc(r.search_mode)}</div>
+              </div>
+              <div class="${scoreClass}">${esc(r.match_score)} / 100</div>
+            </div>
+
+            <div class="badges">
+              <span class="badge ${statusClass}">Status: ${esc(r.status)}</span>
+              <span class="badge">${esc(srcLabel)}</span>
+              <span class="badge">Confidence: ${esc(confPct)}</span>
+              ${r.eligibility_conflict ? `<span class="badge conflict">Eligibility Conflict (capped at 30)</span>` : ""}
+            </div>
+
+            <div class="hint" style="color:#cbd5e1;">${esc(r.match_rationale || "")}</div>
+            <div class="hint">Verification: ${esc(r.confidence_reason || "Pending live check")} · Retrieved: ${esc(retrieved)}</div>
+
+            <div class="breakdown">
+              <span>Skills: <strong>${esc(bd.skills ?? 0)}</strong>/45</span>
+              <span>Role: <strong>${esc(bd.role ?? 0)}</strong>/20</span>
+              <span>Eligibility: <strong>${esc(bd.eligibility ?? 0)}</strong>/15</span>
+              <span>Location/Mode: <strong>${esc(bd.location_mode ?? 0)}</strong>/10</span>
+              <span>Duration/Stipend: <strong>${esc(bd.duration_stipend ?? 0)}</strong>/5</span>
+              <span>Domain: <strong>${esc(bd.domain ?? 0)}</strong>/5</span>
+              ${(bd.target_bonus || 0) > 0 ? `<span>Target Bonus: <strong>+${esc(bd.target_bonus)}</strong></span>` : ""}
+            </div>
+
+            <div class="meta-grid">
+              <div class="meta-item"><strong>Location</strong>${esc(r.location)}</div>
+              <div class="meta-item"><strong>Work Mode</strong>${esc(r.work_mode)}</div>
+              <div class="meta-item"><strong>Duration</strong>${esc(r.duration)}</div>
+              <div class="meta-item"><strong>Stipend</strong>${esc(r.stipend)}</div>
+              <div class="meta-item"><strong>Posting Date</strong>${esc(r.posting_date)}</div>
+              <div class="meta-item"><strong>Deadline</strong>${esc(r.deadline)}</div>
+              <div class="meta-item" style="grid-column:1 / -1;"><strong>Eligibility</strong>${esc(r.eligibility)}</div>
+            </div>
+
+            ${eligQuote}
+
+            ${(matchedHtml || missingHtml || reqFallbackHtml) ? `<div class="skills-row">${matchedHtml}${missingHtml}${reqFallbackHtml}</div>` : ""}
+
+            ${respHtml}
+
+            <details>
+              <summary>Show proof (${evidenceEntries.length} verified quotes)</summary>
+              ${proofHtml}
+            </details>
+
+            <details>
+              <summary>All source links (${links.length})</summary>
+              ${sourcesHtml}
+            </details>
+
+            <div class="card-actions">
+              ${applyBtn}
+              ${prefLink}
+            </div>
+          </article>
+        `;
+      }
+
+      function handleSseEvent(eventType, rawData) {
+        let data;
+        try {
+          data = JSON.parse(rawData);
+        } catch (_) {
+          return;
+        }
+        switch (eventType) {
+          case "search_started":
+            state.searchId = data.search_id || null;
+            appendLog("start", `Search started (id: ${state.searchId})`);
+            break;
+          case "progress":
+            appendLog(data.stage || "progress", data.message || "");
+            break;
+          case "agent_live":
+            state.agentLive.push(data);
+            renderAgentLive();
+            appendLog("agent", `Live browser session opened for ${data.url || "page"}`);
+            break;
+          case "result":
+            if (data && data.id) {
+              state.resultsById.set(data.id, data);
+              renderResults();
+            }
+            break;
+          case "excluded":
+            state.excluded.push(data);
+            renderDiagnostics();
+            break;
+          case "source_failed":
+            state.failedSources.push(data);
+            renderDiagnostics();
+            break;
+          case "stats":
+            updateStats(data);
+            break;
+          case "done":
+            state.searchId = data.search_id || state.searchId;
+            $("done-banner").textContent = data.message || "Search complete.";
+            appendLog("done", data.message || "Search complete.");
+            renderResults();
+            break;
+        }
+      }
+
+      async function readSseStream(response) {
+        const reader = response.body.getReader();
+        const decoder = new TextDecoder("utf-8");
+        let buffer = "";
+
+        while (true) {
+          const { value, done } = await reader.read();
+          if (done) break;
+          buffer += decoder.decode(value, { stream: true });
+
+          // Normalise CRLF to LF so chunk boundaries split cleanly on \n\n
+          buffer = buffer.replace(/\r\n/g, "\n");
+          let sepIdx;
+          while ((sepIdx = buffer.indexOf("\n\n")) !== -1) {
+            const rawBlock = buffer.slice(0, sepIdx);
+            buffer = buffer.slice(sepIdx + 2);
+            processSseBlock(rawBlock);
+          }
+        }
+
+        buffer += decoder.decode();
+        if (buffer.trim()) {
+          processSseBlock(buffer.replace(/\r\n/g, "\n"));
+        }
+      }
+
+      function processSseBlock(block) {
+        let eventType = "message";
+        const dataLines = [];
+        for (const line of block.split("\n")) {
+          if (line.startsWith("event:")) {
+            eventType = line.slice(6).trim();
+          } else if (line.startsWith("data:")) {
+            dataLines.push(line.slice(5).trim());
+          }
+        }
+        if (dataLines.length > 0) {
+          handleSseEvent(eventType, dataLines.join("\n"));
+        }
+      }
+
+      function syncModeUI() {
+        const mode = document.querySelector('input[name="mode"]:checked').value;
+        const wrap = $("targets-wrap");
+        const reqLabel = $("targets-req");
+        if (mode === "discover") {
+          wrap.style.opacity = "0.55";
+          reqLabel.textContent = "(unused in Discover mode)";
+        } else if (mode === "target") {
+          wrap.style.opacity = "1";
+          reqLabel.textContent = "* (required)";
+        } else {
+          wrap.style.opacity = "1";
+          reqLabel.textContent = "(prioritised in Hybrid)";
+        }
+      }
+
+      document.querySelectorAll('input[name="mode"]').forEach((el) => {
+        el.addEventListener("change", syncModeUI);
+      });
+      syncModeUI();
+
+      ["f-status", "f-work-mode", "f-location", "f-source", "f-min-score"].forEach((id) => {
+        $(id).addEventListener("input", () => {
+          if (id === "f-min-score") $("f-min-score-val").textContent = $("f-min-score").value;
+          renderResults();
+        });
+      });
+
+      $("stop-btn").addEventListener("click", () => {
+        if (state.controller) {
+          state.controller.abort();
+          appendLog("stopped", "Search aborted by user.");
+        }
+      });
+
+      $("search-form").addEventListener("submit", async (e) => {
+        e.preventDefault();
+        const errBox = $("form-error");
+        errBox.classList.add("hidden");
+        errBox.textContent = "";
+
+        const mode = document.querySelector('input[name="mode"]:checked').value;
+        const skills = splitCsv($("skills").value);
+        const roles = splitCsv($("roles").value);
+        const degree = $("degree").value.trim();
+        const graduationYear = Number($("graduation_year").value);
+        const targets = mode === "discover" ? [] : splitCsv($("targets").value);
+
+        if (!skills.length || !roles.length || !degree) {
+          errBox.textContent = "Skills, preferred roles, and degree are required.";
+          errBox.classList.remove("hidden");
+          return;
+        }
+        if (mode === "target" && !targets.length) {
+          errBox.textContent = "Target mode requires at least one company name or careers URL.";
+          errBox.classList.remove("hidden");
+          return;
+        }
+
+        const minDurRaw = $("pref_duration").value.trim();
+        const minStipRaw = $("pref_stipend").value.trim();
+
+        const payload = {
+          mode,
+          skills,
+          roles,
+          degree,
+          graduation_year: graduationYear,
+          targets,
+          preferences: {
+            location: $("pref_location").value.trim(),
+            work_mode: $("pref_work_mode").value,
+            min_duration_months: minDurRaw ? Number(minDurRaw) : null,
+            min_stipend_inr_month: minStipRaw ? Number(minStipRaw) : null,
+            domains: splitCsv($("pref_domains").value),
+          },
+          resume_text: $("resume_text").value,
+        };
+
+        // Reset run output while keeping form values intact for quick reruns
+        state.searchId = null;
+        state.resultsById.clear();
+        state.failedSources = [];
+        state.excluded = [];
+        state.agentLive = [];
+        $("progress-log").innerHTML = "";
+        $("done-banner").textContent = "";
+        renderAgentLive();
+        renderDiagnostics();
+        renderResults();
+
+        if (state.controller) state.controller.abort();
+        state.controller = new AbortController();
+
+        $("submit-btn").disabled = true;
+        $("stop-btn").classList.remove("hidden");
+
+        try {
+          const resp = await fetch("/api/search", {
+            method: "POST",
+            headers: { "Content-Type": "application/json" },
+            body: JSON.stringify(payload),
+            signal: state.controller.signal,
+          });
+          if (!resp.ok) {
+            const text = await resp.text();
+            throw new Error(`HTTP ${resp.status}: ${text.slice(0, 200)}`);
+          }
+          if (!resp.body) {
+            throw new Error("Browser did not expose a readable response stream.");
+          }
+          await readSseStream(resp);
+        } catch (err) {
+          if (err.name !== "AbortError") {
+            errBox.textContent = `Search failed: ${err.message}`;
+            errBox.classList.remove("hidden");
+            appendLog("error", err.message);
+          }
+        } finally {
+          $("submit-btn").disabled = false;
+          $("stop-btn").classList.add("hidden");
+          state.controller = null;
+        }
+      });
+    })();
+  </script>
+</body>
+</html>
